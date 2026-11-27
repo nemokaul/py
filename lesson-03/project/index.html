@@ -1,0 +1,1105 @@
+<!doctype html><html class=scroll-smooth data-theme=light lang=en><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Lesson 3: Functions, Closures, Decorators & Silent Python Bugs — Project — Python Full Track</title><meta content="Interactive 14-lesson Python 3.12+ companion site for AI Engineering, Backend & Interviews — with automatic reading progress." name=description><link href=https://nemokaul.github.io/py/favicons/favicon-16x16.png rel=icon type=image/png><meta content=https://nemokaul.github.io/py/ name=base-url><script>window.BASE_URL="https://nemokaul.github.io/py",function(){try{var n=localStorage.getItem("python_full_track_state_v1"),e=n?JSON.parse(n).preferences||{}:{},t=e.theme||localStorage.getItem("pft_theme")||"light";["light","sepia","dark","black"].includes(t)||(t="light"),document.documentElement.setAttribute("data-theme",t),document.documentElement.classList.toggle("dark",t==="dark"||t==="black"),e.fontFamily&&document.documentElement.setAttribute("data-reader-font",e.fontFamily),e.width&&document.documentElement.setAttribute("data-reader-width",e.width),e.fontSize&&document.documentElement.style.setProperty("--reader-font-size",e.fontSize+"px")}catch{}}()</script><link href=https://nemokaul.github.io/py/styles/main.css rel=stylesheet><link href="https://nemokaul.github.io/py/css/course.css?v=1" rel=stylesheet><script src="https://nemokaul.github.io/py/js/course-data.js?v=1"></script><script src="https://nemokaul.github.io/py/js/course-reader.js?v=1" defer></script><body class="min-h-[100dvh] flex flex-col antialiased surface-bg"><div data-page-title="Lesson 3: Functions, Closures, Decorators & Silent Python Bugs — Project" class=hidden data-doc-type=project data-lesson-number=3 data-lesson-slug=lesson-03 data-next-url=/lesson-04/outline/ data-page-id=lesson-03-project data-prev-url=/lesson-03/handout/ id=page-meta></div><header class="sticky top-0 z-30 border-b surface-border surface-bg/95 backdrop-blur-md"><div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><button aria-label="Open course navigation" class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer shrink-0" id=btn-mobile-drawer type=button><svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><a class="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm shrink-0 hover:opacity-80" href=https://nemokaul.github.io/py> <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-600 text-white text-[11px] font-mono">Py</span> <span class="hidden sm:inline">Course</span> </a><span class="text-muted text-xs">/</span><span class="text-xs sm:text-sm font-semibold truncate">Lesson 3</span><span class="text-muted text-xs hidden sm:inline">/</span><span class="text-xs text-muted hidden sm:inline shrink-0">Project</span></div><div class="flex items-center gap-1.5 sm:gap-2 shrink-0"><div class="flex items-center gap-1.5 px-2 py-1 rounded-full border surface-border surface-secondary text-[11px] font-mono"><span class="font-semibold text-emerald-600 dark:text-emerald-400" id=top-progress-pct>0%</span><div class="hidden sm:block w-12 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full bg-emerald-500 transition-all duration-300" id=top-progress-bar style=width:0%></div></div></div><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Search (Ctrl+K)" id=btn-open-search type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><div class=relative><button class="px-2 py-1.5 rounded-lg text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Reading Preferences" id=btn-prefs-toggle type=button>Aa</button><div class="hidden absolute right-0 mt-2 w-64 rounded-xl border surface-border surface-bg shadow-xl p-4 space-y-3 z-40 text-xs" id=prefs-popover><div><div class="font-semibold mb-1.5">Theme</div><div class="grid grid-cols-4 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=light type=button>Light</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=sepia type=button>Sepia</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=dark type=button>Dark</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=black type=button>OLED</button></div></div><div><div class="font-semibold mb-1.5">Font</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=sans type=button>Sans</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=serif type=button>Serif</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=mono type=button>Mono</button></div></div><div class="flex items-center justify-between"><span class=font-semibold>Text Size</span><div class="flex items-center gap-1.5"><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-dec type=button>-</button><span class="w-8 text-center font-mono" id=font-size-label>17</span><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-inc type=button>+</button></div></div><div><div class="font-semibold mb-1.5">Width</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=narrow type=button>Narrow</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=normal type=button>Normal</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=wide type=button>Wide</button></div></div></div></div><button class="hidden lg:inline-flex p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Focus Mode (Shift+F)" id=btn-focus-mode type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0-5 5M4 16v4m0 0h4m-4 0 5-5m11 5-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Backup & Reset Progress" id=btn-open-backup type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4-4 4m0 0-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button></div></div></header><div class="fixed inset-0 z-40 bg-black/50 hidden lg:hidden" id=mobile-drawer-backdrop></div><aside class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] surface-bg border-r surface-border transform -translate-x-full transition-transform duration-200 flex flex-col lg:hidden" id=mobile-drawer><div class="h-13 px-4 border-b surface-border flex items-center justify-between"><span class="font-bold text-sm">Course Navigation</span><button class="p-2 text-xl leading-none text-muted cursor-pointer" id=btn-close-drawer type=button>×</button></div><div class="flex-1 overflow-y-auto p-3 space-y-2 text-sm" id=mobile-sidebar-nav></div></aside><div class="flex-1 max-w-[1600px] w-full mx-auto flex"><aside class="hidden lg:block w-72 shrink-0 border-r surface-border" id=desktop-sidebar><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 space-y-2 text-sm" id=desktop-sidebar-nav></div></aside><main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-10"><div class=mx-auto style=max-width:var(--reader-max-width)><div class="mb-6 pb-5 border-b surface-border space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-semibold">Lesson 3</span><span class=text-muted>~30 min read</span></div><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border surface-border text-xs font-medium" id=page-status-pill><span class=status-dot data-status=in_progress></span> <span id=page-status-text>Reading — auto-completes at end</span></span></div><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Lesson 3: Functions, Closures, Decorators & Silent Python Bugs — Project</h1><div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border surface-border surface-secondary text-xs sm:text-sm font-semibold"><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-03/outline><span class=status-dot data-page-dot=lesson-03-outline></span> <span>Outline</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-03/handout><span class=status-dot data-page-dot=lesson-03-handout></span> <span>Handout</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors surface-bg shadow-xs" href=https://nemokaul.github.io/py/lesson-03/project><span class=status-dot data-page-dot=lesson-03-project></span> <span>Project</span></a></div><details class="xl:hidden rounded-xl border surface-border surface-secondary px-3.5 py-2.5 text-xs" id=mobile-toc-details><summary class="font-semibold cursor-pointer">On this page</summary><nav class="mt-2 space-y-1.5 pl-1" id=mobile-toc-list></nav></details></div><article class=course-prose id=reader-article><h2 id=Project:_bug_hunt_decorators_—_fix_the_silent_bugs,_then_build_@retry_/_@timed>Project: <code>bug_hunt_decorators</code> — fix the silent bugs, then build <code>@retry</code> / <code>@timed</code></h2><h3 id=What_you_will_learn>What you will learn</h3><p>Through this project, you will experience first-hand the application of <strong>function signatures (<code>*args</code> / <code>**kwargs</code> / <code>/</code> / <code>*</code>), Python's 4 classic silent bugs, LEGB scope & closures with <code>nonlocal</code>, <code>lambda</code> key functions, decorators with <code>functools.wraps</code>, decorator factories, and the <code>functools</code> toolbox (<code>partial</code>, <code>@cache</code>, <code>singledispatch</code>)</strong> in a scenario every working Python engineer meets: inheriting a module of subtly broken functions, and then shipping the reusable <code>@retry</code> / <code>@timed</code> decorators that production API clients and data pipelines rely on.<h3 id=Environment_preparation>Environment preparation</h3><ul><li>Operating environment: Python 3.12+ managed by <code>uv</code> (already set up in this repo's <code>pyproject.toml</code>).<li>All commands run from the <strong>repo root</strong> (<code>python-full-track/</code>):<ul><li>Lint/format check: <code>uv run ruff check lesson3</code><li>Run the reference tests: <code>uv run pytest lesson3/tests</code><li>Run your own demo: <code>uv run lesson3/src/bug_hunt_decorators.py</code></ul><li>Required API Key/Account: none — 100% standard library.<li>Dependencies: none beyond the standard library (<code>functools</code>, <code>time</code>, <code>operator</code> are all built in).</ul><h3 id=Background_introduction>Background introduction</h3><p>You've just joined a team and inherited <code>bug_hunt_decorators.py</code>: five small utilities, each hiding one of Python's classic silent bugs. Nothing raises — the functions simply return wrong values, which is the worst way for code to fail. Your first ticket is to hunt down and fix all four bugs. Your second ticket: the team keeps copy-pasting retry loops and timing snippets, so you are to build a tiny, well-behaved decorator kit — <code>@retry</code> and <code>@timed</code> — plus a few <code>functools</code> utilities, with <code>functools.wraps</code> hygiene throughout.<p>Scaffolding: <code>lesson3/src/bug_hunt_decorators.py</code> (stubs with <code># TODO:</code>). Reference implementation: <code>lesson3/answer/bug_hunt_decorators.py</code>. Tests: <code>lesson3/tests/test_bug_hunt_decorators.py</code> — run them against the <strong>answer</strong> module; they also serve as the acceptance criteria for your own version.<h3 id=Task_breakdown>Task breakdown</h3><h4 id=Task_1:_Signatures_&_argument_passing_—_flex_and_merge_defaults>Task 1: Signatures & argument passing — <code>flex</code> and <code>merge_defaults</code></h4><p><strong>Goal:</strong> implement <code>flex(a, b=10, /, c=20, *args, flag=False, **kwargs)</code> returning the tuple <code>(a, b, c, args, flag, kwargs)</code>, so that <code>flex(1, 2, 3, 4, 5, flag=True, extra="x")</code> returns <code>(1, 2, 3, (4, 5), True, {"extra": "x"})</code>, <code>flex(a=1)</code> raises <code>TypeError</code> (a required positional-only parameter got nothing), and <code>flex(1, 2, flag=True)</code> works. Two PEP 570 subtleties worth proving: with <code>**kwargs</code> present, <code>flex(1, b=2)</code> does NOT raise — the surplus keyword lands in <code>kwargs</code>; and <code>flex(1, 2, 3, True)</code> does NOT reach keyword-only <code>flag</code> — <code>True</code> is collected by <code>args</code>. Then implement <code>merge_defaults(user, defaults)</code> returning <code>{**defaults, **user}</code> — caller values win, no mutation of either input.<p><strong>Tips:</strong> the <code>/</code> makes <code>a, b</code> positional-only; everything after <code>*</code> is keyword-only. Call-site unpacking is <code>merge_defaults(**overrides)</code>.<p><strong>Scaffolding code</strong> (<code>lesson3/src/bug_hunt_decorators.py</code>):<pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> flex</span><span>(a, b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>10</span><span>,</span><span style=color:#f97583> /</span><span>, c</span><span style=color:#f97583>=</span><span style=color:#79b8ff>20</span><span>,</span><span style=color:#f97583> *</span><span>args, flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>False</span><span>,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return (a, b, c, args, flag, kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span></code></pre><h4 id=Task_2:_Bug_hunt_—_fix_the_four_broken_functions>Task 2: Bug hunt — fix the four broken functions</h4><p><strong>Goal:</strong> fix each buggy function in the scaffolding. The current (buggy) behavior is documented in each stub; the fixed behavior is what the tests assert.<ol><li><code>append_task(task, tasks=None)</code> — currently uses a mutable default <code>tasks=[]</code>, so calls share one list. Fix with the <code>None</code> sentinel (create a fresh list inside; check with <code>is None</code>).<li><code>make_grid(rows, cols)</code> — currently <code>return [[0] * cols] * rows</code> (aliased rows). Fix with a comprehension building a fresh row per iteration.<li><code>keep_evens(nums)</code> — currently removes odd numbers while iterating the same list it's looping over (and skips elements). Fix by returning a new list and leaving the input untouched.<li><code>make_adders(ns)</code> — currently returns <code>[lambda x: x + n for n in ns]</code> (late binding: every adder uses the last <code>n</code>). Fix by binding eagerly with a default argument (<code>n=n</code>) or a factory function.</ol><p><strong>Tips:</strong> reproduce each bug's wrong output first (the stub docstrings show it), then apply the handout's fix. The smell checklist in handout §7 is your rubric.<p><strong>Scaffolding code:</strong><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> append_task</span><span>(task:</span><span style=color:#79b8ff> str</span><span>, tasks: list[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # BUGGY: default shared list. </span><span style=color:#f97583>TODO</span><span style=color:#6a737d>: None-sentinel fix.</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span></code></pre><h4 id=Task_3:_Closures_&_key_functions_—_make_counter_and_sort_records>Task 3: Closures & key functions — <code>make_counter</code> and <code>sort_records</code></h4><p><strong>Goal:</strong> implement <code>make_counter()</code> returning an independent closure whose <code>increment()</code> uses <code>nonlocal</code> to add 1 each call (two counters must not interfere). Implement <code>sort_records(records, key, *, reverse=False)</code> using <code>sorted</code> with the given <code>key</code> callable — e.g. a <code>lambda</code> — and <code>operator.itemgetter</code> for dict/list records if you prefer.<p><strong>Tips:</strong> the counter's state lives in the enclosing scope, not in a global; each call to <code>make_counter()</code> must produce a <em>fresh</em> <code>count</code>.<h4 id=Task_4:_Decorator_kit_—_retry_and_timed>Task 4: Decorator kit — <code>retry</code> and <code>timed</code></h4><p><strong>Goal:</strong> build two decorator factories, both with <code>functools.wraps</code>.<ul><li><code>retry(attempts=3, delay=0.0, exceptions=(Exception,))</code>: re-calls the function up to <code>attempts</code> total tries; sleeps <code>delay</code> seconds between tries (<code>time.sleep</code>); catches <strong>only</strong> the given exception types; re-raises the last exception when exhausted. Support both <code>@retry(...)</code> and bare <code>@retry</code> usage.<li><code>timed(sink=None, label=None)</code>: measures wall time with <code>time.perf_counter()</code>, appends the elapsed seconds to <code>sink</code> (an optional list) when provided, stores the last measurement on the wrapper as <code>wrapper.last_elapsed</code>, and logs/prints nothing by default. Also support bare <code>@timed</code>.</ul><p><strong>Tips:</strong> factory → decorator → wrapper, three layers (handout §4.2); the wrapper must forward <code>*args, **kwargs</code>, return the original's result, and carry <code>@functools.wraps(func)</code>. For bare usage, check whether the factory's first positional argument is callable. Keep <code>delay=0.0</code> so tests stay fast.<p><strong>Scaffolding code:</strong><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> retry</span><span>(</span></span>
+<span class=giallo-l><span>    attempts:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 3</span><span>,</span></span>
+<span class=giallo-l><span>    delay:</span><span style=color:#79b8ff> float</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span><span>,</span></span>
+<span class=giallo-l><span>    exceptions: tuple[type[</span><span style=color:#79b8ff>BaseException</span><span>],</span><span style=color:#79b8ff> ...</span><span>]</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>Exception</span><span>,),</span></span>
+<span class=giallo-l><span>):</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return a decorator that wraps `func` with the retry loop</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span></code></pre><h4 id=Task_5:_functools_showcase_—_fib,_format_value,_power>Task 5: <code>functools</code> showcase — <code>fib</code>, <code>format_value</code>, <code>power</code></h4><p><strong>Goal:</strong> implement <code>fib(n)</code> as plain recursion decorated with <code>functools.cache</code> (so <code>fib(90)</code> is instant); <code>format_value</code> as a <code>singledispatch</code> function with a <code>repr</code> fallback plus <code>str</code> (<code>"quoted"</code>), <code>list</code> (recursive, bracketed), and <code>dict</code> (<code>{"k": ...}</code>) registrations; and <code>power(base, exponent)</code> with pre-filled derivatives built via <code>functools.partial</code> (<code>square</code>, <code>cube</code>).<p><strong>Tips:</strong> <code>@cache</code> arguments must be hashable; <code>singledispatch</code> dispatches on the runtime type of the first parameter; <code>partial</code> freezes arguments at creation time.<h3 id=Reference_implementation>Reference implementation</h3><details><summary>Click to view the reference code (it is recommended to try it yourself first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 3 answer: bug hunt fixes + reusable @retry / @timed decorator kit."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> functools</span></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> time</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> Any</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># -- Task 1: signatures & argument passing -----------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> flex</span><span>(a, b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>10</span><span>,</span><span style=color:#f97583> /</span><span>, c</span><span style=color:#f97583>=</span><span style=color:#79b8ff>20</span><span>,</span><span style=color:#f97583> *</span><span>args, flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>False</span><span>,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> a, b, c, args, flag, kwargs</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> merge_defaults</span><span>(user: dict[</span><span style=color:#79b8ff>str</span><span>, Any], defaults: dict[</span><span style=color:#79b8ff>str</span><span>, Any]) -> dict[</span><span style=color:#79b8ff>str</span><span>, Any]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> {</span><span style=color:#f97583>**</span><span>defaults,</span><span style=color:#f97583> **</span><span>user}</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># -- Task 2: the four classic silent bugs, fixed ------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> append_task</span><span>(task:</span><span style=color:#79b8ff> str</span><span>, tasks: list[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span> tasks</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        tasks</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span>    tasks.append(task)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> tasks</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_grid</span><span>(rows:</span><span style=color:#79b8ff> int</span><span>, cols:</span><span style=color:#79b8ff> int</span><span>) -> list[list[</span><span style=color:#79b8ff>int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> *</span><span> cols</span><span style=color:#f97583> for</span><span> _</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(rows)]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> keep_evens</span><span>(nums: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[</span><span style=color:#79b8ff>int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [n</span><span style=color:#f97583> for</span><span> n</span><span style=color:#f97583> in</span><span> nums</span><span style=color:#f97583> if</span><span> n</span><span style=color:#f97583> %</span><span style=color:#79b8ff> 2</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 0</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_adders</span><span>(ns: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[Callable[[</span><span style=color:#79b8ff>int</span><span>],</span><span style=color:#79b8ff> int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [</span><span style=color:#f97583>lambda</span><span> x, n</span><span style=color:#f97583>=</span><span>n: x</span><span style=color:#f97583> +</span><span> n</span><span style=color:#f97583> for</span><span> n</span><span style=color:#f97583> in</span><span> ns]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># -- Task 3: closures & key functions -----------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_counter</span><span>() -> Callable[[],</span><span style=color:#79b8ff> int</span><span>]:</span></span>
+<span class=giallo-l><span>    count</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> increment</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        nonlocal</span><span> count</span></span>
+<span class=giallo-l><span>        count</span><span style=color:#f97583> +=</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> count</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> increment</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> sort_records</span><span>(</span></span>
+<span class=giallo-l><span>    records: list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]],</span></span>
+<span class=giallo-l><span>    key: Callable[[dict[</span><span style=color:#79b8ff>str</span><span>, Any]], Any],</span></span>
+<span class=giallo-l><span style=color:#f97583>    *</span><span>,</span></span>
+<span class=giallo-l><span>    reverse:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>,</span></span>
+<span class=giallo-l><span>) -> list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]]:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> sorted</span><span>(records,</span><span style=color:#ffab70> key</span><span style=color:#f97583>=</span><span>key,</span><span style=color:#ffab70> reverse</span><span style=color:#f97583>=</span><span>reverse)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># -- Task 4: the decorator kit ------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> retry</span><span>(</span></span>
+<span class=giallo-l><span>    attempts:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 3</span><span>,</span></span>
+<span class=giallo-l><span>    delay:</span><span style=color:#79b8ff> float</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span><span>,</span></span>
+<span class=giallo-l><span>    exceptions: tuple[type[</span><span style=color:#79b8ff>BaseException</span><span>],</span><span style=color:#79b8ff> ...</span><span>]</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>Exception</span><span>,),</span></span>
+<span class=giallo-l><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Retry factory: @retry or @retry(attempts=..., delay=..., exceptions=...)."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> decorator</span><span>(func):</span></span>
+<span class=giallo-l><span style=color:#b392f0>        @functools.wraps</span><span>(func)</span></span>
+<span class=giallo-l><span style=color:#f97583>        def</span><span style=color:#b392f0> wrapper</span><span>(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span>            last_exc:</span><span style=color:#79b8ff> BaseException</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>            for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(attempts):</span></span>
+<span class=giallo-l><span style=color:#f97583>                try</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>                    return</span><span> func(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>                except</span><span> exceptions</span><span style=color:#f97583> as</span><span> exc:</span></span>
+<span class=giallo-l><span>                    last_exc</span><span style=color:#f97583> =</span><span> exc</span></span>
+<span class=giallo-l><span style=color:#f97583>                    if</span><span> i</span><span style=color:#f97583> &lt;</span><span> attempts</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> delay</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 0</span><span>:</span></span>
+<span class=giallo-l><span>                        time.sleep(delay)</span></span>
+<span class=giallo-l><span style=color:#f97583>            assert</span><span> last_exc</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span> last_exc</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> wrapper</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> decorator</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> timed</span><span>(sink: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>, label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Timing factory: @timed or @timed(sink=my_list, label="...")."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> decorator</span><span>(func):</span></span>
+<span class=giallo-l><span style=color:#b392f0>        @functools.wraps</span><span>(func)</span></span>
+<span class=giallo-l><span style=color:#f97583>        def</span><span style=color:#b392f0> wrapper</span><span>(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span>            start</span><span style=color:#f97583> =</span><span> time.perf_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>            try</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>                return</span><span> func(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>            finally</span><span>:</span></span>
+<span class=giallo-l><span>                elapsed</span><span style=color:#f97583> =</span><span> time.perf_counter()</span><span style=color:#f97583> -</span><span> start</span></span>
+<span class=giallo-l><span>                wrapper.last_elapsed</span><span style=color:#f97583> =</span><span> elapsed</span></span>
+<span class=giallo-l><span style=color:#f97583>                if</span><span> sink</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>                    sink.append(elapsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>                if</span><span> label</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>                    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"[timed] </span><span style=color:#79b8ff>{</span><span>label</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: </span><span style=color:#79b8ff>{</span><span>elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>        wrapper.last_elapsed</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> wrapper</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> decorator</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># -- Task 5: functools showcase ------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@functools.cache</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> fib</span><span>(n:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> n</span><span style=color:#f97583> if</span><span> n</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 2</span><span style=color:#f97583> else</span><span> fib(n</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 1</span><span>)</span><span style=color:#f97583> +</span><span> fib(n</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 2</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@functools.singledispatch</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_value</span><span>(value: Any) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> repr</span><span>(value)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return f</span><span style=color:#9ecbff>'"</span><span style=color:#79b8ff>{</span><span>value</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"'</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> list</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "["</span><span style=color:#f97583> +</span><span style=color:#9ecbff> ", "</span><span>.join(format_value(v)</span><span style=color:#f97583> for</span><span> v</span><span style=color:#f97583> in</span><span> value)</span><span style=color:#f97583> +</span><span style=color:#9ecbff> "]"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> dict</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    inner</span><span style=color:#f97583> =</span><span style=color:#9ecbff> ", "</span><span>.join(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>format_value(k)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: </span><span style=color:#79b8ff>{</span><span>format_value(v)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> k, v</span><span style=color:#f97583> in</span><span> value.items())</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "{"</span><span style=color:#f97583> +</span><span> inner</span><span style=color:#f97583> +</span><span style=color:#9ecbff> "}"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> power</span><span>(base:</span><span style=color:#79b8ff> int</span><span>, exponent:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> base</span><span style=color:#f97583>**</span><span>exponent</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>square</span><span style=color:#f97583> =</span><span> functools.partial(power,</span><span style=color:#ffab70> exponent</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span></span>
+<span class=giallo-l><span>cube</span><span style=color:#f97583> =</span><span> functools.partial(power,</span><span style=color:#ffab70> exponent</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>)</span></span></code></pre></details><h3 id=Acceptance_criteria>Acceptance criteria</h3><ul><li><input disabled type=checkbox> <code>flex(1, 2, 3, 4, 5, flag=True, extra="x") == (1, 2, 3, (4, 5), True, {"extra": "x"})</code>; <code>flex(a=1)</code> raises <code>TypeError</code>; <code>flex(1, b=2) == (1, 10, 20, (), False, {"b": 2})</code> and <code>flex(1, 2, 3, True) == (1, 2, 3, (True,), False, {})</code> (PEP 570 subtleties); <code>merge_defaults({"a": 1}, {"a": 0, "b": 2}) == {"a": 1, "b": 2}</code> with neither input mutated.<li><input disabled type=checkbox> After the bug fixes: two <code>append_task</code> calls return independent lists; <code>make_grid(2, 3)</code> rows are independent (<code>grid[0][0] = 9</code> leaves row 1 at zeros); <code>keep_evens</code> returns the right values <em>and</em> the original list; the adders from <code>make_adders([1, 2, 3])</code> return <code>11, 12, 13</code> for input <code>10</code>.<li><input disabled type=checkbox> Two counters from <code>make_counter()</code> count independently; <code>sort_records</code> orders by the given key with <code>reverse</code> support.<li><input disabled type=checkbox> <code>@retry</code> retries a transiently failing function and returns its value; raises the last exception after <code>attempts</code> exhausted; does not catch exceptions outside <code>exceptions</code>; both bare and parameterized usage work; <code>__name__</code>/<code>__doc__</code> survive via <code>functools.wraps</code>.<li><input disabled type=checkbox> <code>@timed</code> measures with <code>time.perf_counter()</code>, records into a <code>sink</code> list, exposes <code>wrapper.last_elapsed</code>, and preserves metadata.<li><input disabled type=checkbox> <code>fib(90)</code> returns <code>2880067194370816120</code> quickly; <code>format_value</code> handles <code>str</code>/<code>int</code>/<code>list</code>/<code>dict</code>/fallback; <code>square(5) == 25</code> and <code>cube(3) == 27</code>.<li><input disabled type=checkbox> <code>uv run ruff check lesson3</code>, <code>uv run ruff format --check lesson3</code>, and <code>uv run pytest lesson3/tests</code> all pass.</ul><h3 id=Challenge_tasks_(optional)>Challenge tasks (optional)</h3><ul><li>Challenge 1: give <code>retry</code> <strong>exponential backoff</strong> (<code>backoff=2.0</code> multiplier between sleeps) and a <code>jitter</code> option; verify with a fake clock or <code>delay=0</code>.<li>Challenge 2: write a <code>@count_calls</code> decorator whose counter is visible via <code>wrapper.calls</code>, then stack it with <code>@timed</code> and reason about which wrapper runs first.<li>Challenge 3: convert <code>format_value</code>'s list branch to handle <code>set</code> and <code>tuple</code> via new <code>singledispatch</code> registrations, and prove <code>functools.singledispatchmethod</code> works on a small class.</ul><hr><h2 id=Starter_Code_(src/)>Starter Code (<code>src/</code>)</h2><h3 id=lesson3/src/bug_hunt_decorators.py><code>lesson3/src/bug_hunt_decorators.py</code></h3><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 3 project scaffolding: bug hunt fixes + a @retry / @timed decorator kit.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Your job: replace every ``raise NotImplementedError`` below with a working</span></span>
+<span class=giallo-l><span style=color:#9ecbff>implementation so that the acceptance tests pass:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run pytest lesson3/tests</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run this file to see a task checklist demo:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson3/src/bug_hunt_decorators.py</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>The handout (lesson3/handout.md) covers every concept used here; the</span></span>
+<span class=giallo-l><span style=color:#9ecbff>reference implementation lives in lesson3/answer/bug_hunt_decorators.py.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> Any</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 1: signatures & argument passing</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> flex</span><span>(a, b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>10</span><span>,</span><span style=color:#f97583> /</span><span>, c</span><span style=color:#f97583>=</span><span style=color:#79b8ff>20</span><span>,</span><span style=color:#f97583> *</span><span>args, flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>False</span><span>,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Demonstrate the five parameter kinds.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    - ``a`` and ``b`` are positional-only (the ``/`` marker): ``flex(a=1)``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      raises ``TypeError``. PEP 570 nuance: with ``**kwargs`` present,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      ``flex(1, b=2)`` does NOT raise — the surplus keyword is collected</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      by ``kwargs`` instead.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - ``c`` is positional-or-keyword.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - ``args`` collects surplus positionals; ``kwargs`` surplus keywords.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - ``flag`` is keyword-only (after ``*``): ``flex(1, 2, flag=True)``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      works. With ``*args`` present, a surplus positional like</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      ``flex(1, 2, 3, True)`` does NOT raise — ``True`` is collected by</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      ``args`` and never reaches ``flag``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Returns the tuple ``(a, b, c, args, flag, kwargs)``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return (a, b, c, args, flag, kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> merge_defaults</span><span>(user: dict[</span><span style=color:#79b8ff>str</span><span>, Any], defaults: dict[</span><span style=color:#79b8ff>str</span><span>, Any]) -> dict[</span><span style=color:#79b8ff>str</span><span>, Any]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return ``defaults`` overridden by ``user`` — without mutating either.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Example: merge_defaults({"a": 1}, {"a": 0, "b": 2}) == {"a": 1, "b": 2}</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: dict merge with | or {**...}; do NOT mutate the inputs</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 2: the four classic silent bugs (each documented, none silent once fixed)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> append_task</span><span>(task:</span><span style=color:#79b8ff> str</span><span>, tasks: list[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Append ``task`` to ``tasks`` (creating a fresh list when omitted).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    BUGGY original: ``def append_task(task, tasks=[]):`` — the default list</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    is created once at ``def`` time, so successive calls share it:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``append_task("a")`` then ``append_task("b")`` returned</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``['a', 'b']`` from the second call. Fix with the ``None`` sentinel:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    check ``tasks is None`` and build a fresh list inside the call.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: None-sentinel fix (use `is None`, never `if not tasks`)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_grid</span><span>(rows:</span><span style=color:#79b8ff> int</span><span>, cols:</span><span style=color:#79b8ff> int</span><span>) -> list[list[</span><span style=color:#79b8ff>int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return a ``rows x cols`` grid of zeros with fully independent rows.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    BUGGY original: ``return [[0] * cols] * rows`` — one inner list referenced</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``rows`` times, so ``grid[0][0] = 9`` mutated *every* row. Fix by building</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    a fresh inner list per row (a comprehension).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: comprehension building a new row each iteration</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> keep_evens</span><span>(nums: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[</span><span style=color:#79b8ff>int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return the even numbers of ``nums`` as a NEW list; leave ``nums`` intact.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    BUGGY original: looped over ``nums`` while calling ``nums.remove(n)``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    inside the loop — the iterator skips the element that shifts into a</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    removed slot, so odd values silently survived (no error raised).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: build a new list instead of mutating while iterating</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_adders</span><span>(ns: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[Callable[[</span><span style=color:#79b8ff>int</span><span>],</span><span style=color:#79b8ff> int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return one adder per element: adders[i](x) == x + ns[i].</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    BUGGY original: ``[lambda x: x + n for n in ns]`` — late binding! Every</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    lambda looks up the shared loop variable ``n`` when CALLED, after the loop</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ended (``n == ns[-1]``), so ``[f(10) for f in make_adders([1, 2, 3])]``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    returned ``[13, 13, 13]``. Fix by binding eagerly: a default argument</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    (``lambda x, n=n: x + n``) or a factory function.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: eager binding via default arg (n=n) or a factory function</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 3: closures & key functions</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_counter</span><span>() -> Callable[[],</span><span style=color:#79b8ff> int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return an independent counter closure.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Each call to ``make_counter()`` must produce a NEW counter starting at 0;</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    calling the returned ``increment()`` adds 1 and returns the new count.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    State must live in the enclosing scope — use ``nonlocal``, not ``global``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: enclosing `count = 0`; inner increment() with nonlocal; return it</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> sort_records</span><span>(</span></span>
+<span class=giallo-l><span>    records: list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]],</span></span>
+<span class=giallo-l><span>    key: Callable[[dict[</span><span style=color:#79b8ff>str</span><span>, Any]], Any],</span></span>
+<span class=giallo-l><span style=color:#f97583>    *</span><span>,</span></span>
+<span class=giallo-l><span>    reverse:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>,</span></span>
+<span class=giallo-l><span>) -> list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Return a new list sorted by ``key`` (a lambda or itemgetter call).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Example:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        sort_records(people, lambda p: p["age"], reverse=True)</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: sorted(..., key=key, reverse=reverse)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 4: the decorator kit — three layers: factory -> decorator -> wrapper</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> retry</span><span>(</span></span>
+<span class=giallo-l><span>    attempts:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 3</span><span>,</span></span>
+<span class=giallo-l><span>    delay:</span><span style=color:#79b8ff> float</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span><span>,</span></span>
+<span class=giallo-l><span>    exceptions: tuple[type[</span><span style=color:#79b8ff>BaseException</span><span>],</span><span style=color:#79b8ff> ...</span><span>]</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>Exception</span><span>,),</span></span>
+<span class=giallo-l><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Retry factory: ``@retry`` or ``@retry(attempts=5, delay=0.1)``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Requirements:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - ``attempts`` = TOTAL number of tries (default 3).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Sleep ``delay`` seconds between tries (never after the last one).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Catch ONLY the exception types in ``exceptions``; anything else</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      propagates immediately.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - When exhausted, re-raise the last exception.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Preserve ``__name__`` / ``__doc__`` with ``functools.wraps``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: def decorator(func): ... def wrapper(*args, **kwargs): ...</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: loop, try/except exceptions, time.sleep(delay) between tries</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: re-raise last exception; return wrapper</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> timed</span><span>(sink: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>, label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Timing factory: ``@timed`` or ``@timed(sink=samples, label="search")``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Requirements:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Measure with ``time.perf_counter()`` (monotonic, high resolution).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Record elapsed seconds even if the function raises (try/finally).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Append to ``sink`` when given; store on the wrapper as</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      ``wrapper.last_elapsed``; print ``[timed] {label}: {elapsed:.6f}s``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      only when ``label`` is given.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - Preserve metadata with ``functools.wraps``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: wrapper measures, records, and returns the original's result</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 5: functools showcase</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> fib</span><span>(n:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Naive Fibonacci recursion — make it fast with @functools.cache.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Without memoization fib(35) takes seconds; with @cache fib(90) is instant.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    Decorate THIS function with functools.cache above the def.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: @functools.cache, then: return n if n &lt; 2 else fib(n-1) + fib(n-2)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># Placeholder so the scaffolding imports cleanly before you write Task 5.</span></span>
+<span class=giallo-l><span style=color:#6a737d># Delete this class (and the @singledispatch_stub line) once format_value is</span></span>
+<span class=giallo-l><span style=color:#6a737d># a real functools.singledispatch function.</span></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> singledispatch_stub</span><span>:</span><span style=color:#6a737d>  # noqa: N801 (intentional stand-in)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, func: Callable[</span><span style=color:#79b8ff>...</span><span>, Any]) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>.func</span><span style=color:#f97583> =</span><span> func</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __call__</span><span>(self,</span><span style=color:#f97583> *</span><span>args: Any,</span><span style=color:#f97583> **</span><span>kwargs: Any) -> Any:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>.func(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@singledispatch_stub</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_value</span><span>(value: Any) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Type-driven formatter via functools.singledispatch.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    - fallback: repr(value)</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - str: the value wrapped in double quotes</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - list: "[" + ", ".join(format_value(v) for v in value) + "]"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    - dict: "{" + "k: v" pairs + "}"  (values formatted recursively)</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: register handlers with @format_value.register and type annotations</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> power</span><span>(base:</span><span style=color:#79b8ff> int</span><span>, exponent:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Base for pre-filled derivatives built via functools.partial."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: keep this function simple; define square/cube below with partial</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> square</span><span>(base:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """power(base, 2) built with functools.partial."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: square = functools.partial(power, exponent=2)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> cube</span><span>(base:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """power(base, 3) built with functools.partial."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: cube = functools.partial(power, exponent=3)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Self-check demo (safe to run at any stage)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>_TASKS</span><span style=color:#f97583> =</span><span> (</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 1"</span><span>,</span><span style=color:#9ecbff> "flex + merge_defaults"</span><span>, flex, ((</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>), {})),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 2"</span><span>,</span><span style=color:#9ecbff> "append_task"</span><span>, append_task, (</span><span style=color:#9ecbff>"x"</span><span>,)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 2"</span><span>,</span><span style=color:#9ecbff> "make_grid"</span><span>, make_grid, (</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 2"</span><span>,</span><span style=color:#9ecbff> "keep_evens"</span><span>, keep_evens, ([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>],)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 2"</span><span>,</span><span style=color:#9ecbff> "make_adders"</span><span>, make_adders, ([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>],)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 3"</span><span>,</span><span style=color:#9ecbff> "make_counter"</span><span>, make_counter, ()),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 3"</span><span>,</span><span style=color:#9ecbff> "sort_records"</span><span>, sort_records, ([{</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>}],)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 4"</span><span>,</span><span style=color:#9ecbff> "retry"</span><span>, retry, ()),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 4"</span><span>,</span><span style=color:#9ecbff> "timed"</span><span>, timed, ()),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 5"</span><span>,</span><span style=color:#9ecbff> "fib"</span><span>, fib, (</span><span style=color:#79b8ff>10</span><span>,)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 5"</span><span>,</span><span style=color:#9ecbff> "format_value"</span><span>, format_value, (</span><span style=color:#9ecbff>"x"</span><span>,)),</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"Task 5"</span><span>,</span><span style=color:#9ecbff> "square"</span><span>, square, (</span><span style=color:#79b8ff>5</span><span>,)),</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _demo</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"Lesson 3 - bug hunt & decorator kit: task status</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span>    done</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> task, name, func, args</span><span style=color:#f97583> in</span><span style=color:#79b8ff> _TASKS</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        try</span><span>:</span></span>
+<span class=giallo-l><span>            func(</span><span style=color:#f97583>*</span><span>args)</span></span>
+<span class=giallo-l><span>            status</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "implemented"</span></span>
+<span class=giallo-l><span>            done</span><span style=color:#f97583> +=</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>        except</span><span> (</span><span style=color:#79b8ff>NotImplementedError</span><span>,</span><span style=color:#79b8ff> TypeError</span><span>):</span></span>
+<span class=giallo-l><span style=color:#6a737d>            # NotImplementedError = still a </span><span style=color:#f97583>TODO</span><span style=color:#6a737d>; TypeError = not yet callable</span></span>
+<span class=giallo-l><span style=color:#6a737d>            # with the demo arguments (e.g. sort_records needs its `key`).</span></span>
+<span class=giallo-l><span>            status</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "TODO (raises NotImplementedError)"</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>  {</span><span>task</span><span style=color:#f97583>:&lt;6</span><span style=color:#79b8ff>} {</span><span>name</span><span style=color:#f97583>:&lt;15</span><span style=color:#79b8ff>} {</span><span>status</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n{</span><span>done</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>/</span><span style=color:#79b8ff>{len</span><span>(</span><span style=color:#79b8ff>_TASKS</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> tasks implemented."</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"Finish them, then verify: uv run pytest lesson3/tests"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> SystemExit</span><span>(_demo())</span></span></code></pre><hr><h2 id=Run_&_Verify_with_uv>Run & Verify with <code>uv</code></h2><p>From <code>python-full-track/</code>:<pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=shellscript><span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run pytest lesson3/tests</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff check lesson3</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff format</span><span style=color:#79b8ff> --check</span><span style=color:#9ecbff> lesson3</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run lesson3/answer/bug_hunt_decorators.py</span></span></code></pre><h2 id=Complete_Reference_Implementation_(answer/)>Complete Reference Implementation (<code>answer/</code>)</h2><details><summary>View <code>lesson3/answer/bug_hunt_decorators.py</code> (try implementing <code>src/</code> first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 3 answer: bug hunt fixes + reusable @retry / @timed decorator kit.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Part 1 fixes Python's four classic silent bugs; Part 2 ships a reusable</span></span>
+<span class=giallo-l><span style=color:#9ecbff>decorator kit built on ``functools.wraps`` plus a ``functools`` showcase.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run the self-demo (pure in-memory, leaves no stray files):</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson3/answer/bug_hunt_decorators.py</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> functools</span></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> time</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> Any</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Part 1a — signatures & argument passing</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> flex</span><span>(a, b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>10</span><span>,</span><span style=color:#f97583> /</span><span>, c</span><span style=color:#f97583>=</span><span style=color:#79b8ff>20</span><span>,</span><span style=color:#f97583> *</span><span>args, flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>False</span><span>,</span><span style=color:#f97583> **</span><span>kwargs):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Five parameter kinds in one signature.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``a``/``b`` positional-only (``/``), ``c`` positional-or-keyword,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``args`` var-positional, ``flag`` keyword-only (after ``*``),</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``kwargs`` var-keyword. Returns ``(a, b, c, args, flag, kwargs)``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> a, b, c, args, flag, kwargs</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> merge_defaults</span><span>(user: dict[</span><span style=color:#79b8ff>str</span><span>, Any], defaults: dict[</span><span style=color:#79b8ff>str</span><span>, Any]) -> dict[</span><span style=color:#79b8ff>str</span><span>, Any]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Caller values win; neither input dict is mutated."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> {</span><span style=color:#f97583>**</span><span>defaults,</span><span style=color:#f97583> **</span><span>user}</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Part 1b — the four classic silent bugs, fixed</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> append_task</span><span>(task:</span><span style=color:#79b8ff> str</span><span>, tasks: list[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Append to ``tasks``, creating a FRESH list when omitted (None sentinel)."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span> tasks</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        tasks</span><span style=color:#f97583> =</span><span> []</span><span style=color:#6a737d>  # a new list on every call — no shared default object</span></span>
+<span class=giallo-l><span>    tasks.append(task)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> tasks</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_grid</span><span>(rows:</span><span style=color:#79b8ff> int</span><span>, cols:</span><span style=color:#79b8ff> int</span><span>) -> list[list[</span><span style=color:#79b8ff>int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """``rows x cols`` grid of zeros; each row is a distinct list object."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> *</span><span> cols</span><span style=color:#f97583> for</span><span> _</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(rows)]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> keep_evens</span><span>(nums: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[</span><span style=color:#79b8ff>int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """New list of the even values; the input list is never mutated."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [n</span><span style=color:#f97583> for</span><span> n</span><span style=color:#f97583> in</span><span> nums</span><span style=color:#f97583> if</span><span> n</span><span style=color:#f97583> %</span><span style=color:#79b8ff> 2</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 0</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_adders</span><span>(ns: list[</span><span style=color:#79b8ff>int</span><span>]) -> list[Callable[[</span><span style=color:#79b8ff>int</span><span>],</span><span style=color:#79b8ff> int</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """One adder per element, each binding its OWN ``n`` (no late binding)."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> [</span><span style=color:#f97583>lambda</span><span> x, n</span><span style=color:#f97583>=</span><span>n: x</span><span style=color:#f97583> +</span><span> n</span><span style=color:#f97583> for</span><span> n</span><span style=color:#f97583> in</span><span> ns]</span><span style=color:#6a737d>  # n=n binds eagerly</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Part 1c — LEGB, closures, key functions</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> make_counter</span><span>() -> Callable[[],</span><span style=color:#79b8ff> int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Factory returning an independent ``increment()`` closure per call."""</span></span>
+<span class=giallo-l><span>    count</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0</span><span style=color:#6a737d>  # lives in make_counter's scope, captured by the closure</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> increment</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        nonlocal</span><span> count</span><span style=color:#6a737d>  # write to the ENCLOSING scope, not a global</span></span>
+<span class=giallo-l><span>        count</span><span style=color:#f97583> +=</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> count</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> increment</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> sort_records</span><span>(</span></span>
+<span class=giallo-l><span>    records: list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]],</span></span>
+<span class=giallo-l><span>    key: Callable[[dict[</span><span style=color:#79b8ff>str</span><span>, Any]], Any],</span></span>
+<span class=giallo-l><span style=color:#f97583>    *</span><span>,</span></span>
+<span class=giallo-l><span>    reverse:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>,</span></span>
+<span class=giallo-l><span>) -> list[dict[</span><span style=color:#79b8ff>str</span><span>, Any]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Stable sort by ``key`` (lambda or operator.itemgetter); keyword-only flag."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> sorted</span><span>(records,</span><span style=color:#ffab70> key</span><span style=color:#f97583>=</span><span>key,</span><span style=color:#ffab70> reverse</span><span style=color:#f97583>=</span><span>reverse)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Part 2a — the decorator kit: factory -> decorator -> wrapper</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> retry</span><span>(</span></span>
+<span class=giallo-l><span>    attempts:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 3</span><span>,</span></span>
+<span class=giallo-l><span>    delay:</span><span style=color:#79b8ff> float</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span><span>,</span></span>
+<span class=giallo-l><span>    exceptions: tuple[type[</span><span style=color:#79b8ff>BaseException</span><span>],</span><span style=color:#79b8ff> ...</span><span>]</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>Exception</span><span>,),</span></span>
+<span class=giallo-l><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Retry a transiently failing function.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Supports both ``@retry`` (bare) and ``@retry(attempts=..., ...)``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``attempts`` is the TOTAL number of tries; sleeps ``delay`` seconds</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    between tries (never after the last); catches only ``exceptions``;</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    re-raises the last exception when exhausted.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> decorator</span><span>(func: Callable[</span><span style=color:#79b8ff>...</span><span>, Any]) -> Callable[</span><span style=color:#79b8ff>...</span><span>, Any]:</span></span>
+<span class=giallo-l><span style=color:#b392f0>        @functools.wraps</span><span>(func)</span></span>
+<span class=giallo-l><span style=color:#f97583>        def</span><span style=color:#b392f0> wrapper</span><span>(</span><span style=color:#f97583>*</span><span>args: Any,</span><span style=color:#f97583> **</span><span>kwargs: Any) -> Any:</span></span>
+<span class=giallo-l><span>            last_exc:</span><span style=color:#79b8ff> BaseException</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>            for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(attempts):</span></span>
+<span class=giallo-l><span style=color:#f97583>                try</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>                    return</span><span> func(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>                except</span><span> exceptions</span><span style=color:#f97583> as</span><span> exc:</span><span style=color:#6a737d>  # only the requested types</span></span>
+<span class=giallo-l><span>                    last_exc</span><span style=color:#f97583> =</span><span> exc</span></span>
+<span class=giallo-l><span style=color:#f97583>                    if</span><span> i</span><span style=color:#f97583> &lt;</span><span> attempts</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> delay</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 0</span><span>:</span></span>
+<span class=giallo-l><span>                        time.sleep(delay)</span></span>
+<span class=giallo-l><span style=color:#f97583>            assert</span><span> last_exc</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span style=color:#6a737d>  # attempts >= 1 guarantees a raise</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span> last_exc</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> wrapper</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Bare usage: @retry  =>  retry receives the function directly.</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> callable</span><span>(attempts)</span><span style=color:#f97583> and not</span><span style=color:#79b8ff> isinstance</span><span>(attempts, (</span><span style=color:#79b8ff>int</span><span>,</span><span style=color:#79b8ff> float</span><span>)):</span></span>
+<span class=giallo-l><span>        func, attempts</span><span style=color:#f97583> =</span><span> attempts,</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> decorator(func)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> decorator</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> timed</span><span>(sink: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>, label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Measure wall time with time.perf_counter().</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Supports both ``@timed`` (bare) and ``@timed(sink=..., label=...)``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    Elapsed seconds go to ``sink`` (if given) and ``wrapper.last_elapsed``;</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    printed only when ``label`` is provided. Measured even on exceptions.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> decorator</span><span>(func: Callable[</span><span style=color:#79b8ff>...</span><span>, Any]) -> Callable[</span><span style=color:#79b8ff>...</span><span>, Any]:</span></span>
+<span class=giallo-l><span style=color:#b392f0>        @functools.wraps</span><span>(func)</span></span>
+<span class=giallo-l><span style=color:#f97583>        def</span><span style=color:#b392f0> wrapper</span><span>(</span><span style=color:#f97583>*</span><span>args: Any,</span><span style=color:#f97583> **</span><span>kwargs: Any) -> Any:</span></span>
+<span class=giallo-l><span>            start</span><span style=color:#f97583> =</span><span> time.perf_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>            try</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>                return</span><span> func(</span><span style=color:#f97583>*</span><span>args,</span><span style=color:#f97583> **</span><span>kwargs)</span></span>
+<span class=giallo-l><span style=color:#f97583>            finally</span><span>:</span></span>
+<span class=giallo-l><span>                elapsed</span><span style=color:#f97583> =</span><span> time.perf_counter()</span><span style=color:#f97583> -</span><span> start</span></span>
+<span class=giallo-l><span>                wrapper.last_elapsed</span><span style=color:#f97583> =</span><span> elapsed</span></span>
+<span class=giallo-l><span style=color:#f97583>                if</span><span> sink</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>                    sink.append(elapsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>                if</span><span> label</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>                    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"[timed] </span><span style=color:#79b8ff>{</span><span>label</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: </span><span style=color:#79b8ff>{</span><span>elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>        wrapper.last_elapsed</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> wrapper</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> callable</span><span>(sink)</span><span style=color:#f97583> and not</span><span style=color:#79b8ff> isinstance</span><span>(sink,</span><span style=color:#79b8ff> list</span><span>):</span></span>
+<span class=giallo-l><span>        func, sink</span><span style=color:#f97583> =</span><span> sink,</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> decorator(func)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> decorator</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Part 2b — functools showcase</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@functools.cache</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> fib</span><span>(n:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Memoized Fibonacci: linear-time recursion thanks to @cache."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> n</span><span style=color:#f97583> if</span><span> n</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 2</span><span style=color:#f97583> else</span><span> fib(n</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 1</span><span>)</span><span style=color:#f97583> +</span><span> fib(n</span><span style=color:#f97583> -</span><span style=color:#79b8ff> 2</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@functools.singledispatch</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_value</span><span>(value: Any) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Fallback: anything unregistered is shown via repr()."""</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> repr</span><span>(value)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return f</span><span style=color:#9ecbff>'"</span><span style=color:#79b8ff>{</span><span>value</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"'</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> list</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "["</span><span style=color:#f97583> +</span><span style=color:#9ecbff> ", "</span><span>.join(format_value(v)</span><span style=color:#f97583> for</span><span> v</span><span style=color:#f97583> in</span><span> value)</span><span style=color:#f97583> +</span><span style=color:#9ecbff> "]"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@format_value.register</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _</span><span>(value:</span><span style=color:#79b8ff> dict</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    inner</span><span style=color:#f97583> =</span><span style=color:#9ecbff> ", "</span><span>.join(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>format_value(k)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: </span><span style=color:#79b8ff>{</span><span>format_value(v)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> k, v</span><span style=color:#f97583> in</span><span> value.items())</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "{"</span><span style=color:#f97583> +</span><span> inner</span><span style=color:#f97583> +</span><span style=color:#9ecbff> "}"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> power</span><span>(base:</span><span style=color:#79b8ff> int</span><span>, exponent:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> base</span><span style=color:#f97583>**</span><span>exponent</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>square</span><span style=color:#f97583> =</span><span> functools.partial(power,</span><span style=color:#ffab70> exponent</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span></span>
+<span class=giallo-l><span>cube</span><span style=color:#f97583> =</span><span> functools.partial(power,</span><span style=color:#ffab70> exponent</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Self-demo: pure in-memory, no stray files, exits 0</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _demo</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"Lesson 3 answer - bug hunt fixes + decorator kit</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Task 1: signatures</span></span>
+<span class=giallo-l><span>    got</span><span style=color:#f97583> =</span><span> flex(</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#ffab70> flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>,</span><span style=color:#ffab70> extra</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"x"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> got</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>, (</span><span style=color:#79b8ff>4</span><span>,</span><span style=color:#79b8ff> 5</span><span>),</span><span style=color:#79b8ff> True</span><span>, {</span><span style=color:#9ecbff>"extra"</span><span>:</span><span style=color:#9ecbff> "x"</span><span>}), got</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flex(</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#ffab70> b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 10</span><span>,</span><span style=color:#79b8ff> 20</span><span>, (),</span><span style=color:#79b8ff> False</span><span>, {</span><span style=color:#9ecbff>"b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>})</span><span style=color:#6a737d>  # PEP 570 nuance</span></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        flex(</span><span style=color:#ffab70>a</span><span style=color:#f97583>=</span><span style=color:#79b8ff>1</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> TypeError</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        pass</span></span>
+<span class=giallo-l><span style=color:#f97583>    else</span><span>:</span><span style=color:#6a737d>  # pragma: no cover</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> AssertionError</span><span>(</span><span style=color:#9ecbff>"expected TypeError"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> merge_defaults({</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>}, {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>})</span><span style=color:#f97583> ==</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#9ecbff> "b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"[ok] Task 1  signatures & call-site unpacking"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Task 2: the four classic bugs</span></span>
+<span class=giallo-l><span>    first</span><span style=color:#f97583> =</span><span> append_task(</span><span style=color:#9ecbff>"a"</span><span>)</span></span>
+<span class=giallo-l><span>    second</span><span style=color:#f97583> =</span><span> append_task(</span><span style=color:#9ecbff>"b"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> (first, second)</span><span style=color:#f97583> ==</span><span> ([</span><span style=color:#9ecbff>"a"</span><span>], [</span><span style=color:#9ecbff>"b"</span><span>])</span><span style=color:#f97583> and</span><span> first</span><span style=color:#f97583> is not</span><span> second</span></span>
+<span class=giallo-l><span>    grid</span><span style=color:#f97583> =</span><span> make_grid(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>)</span></span>
+<span class=giallo-l><span>    grid[</span><span style=color:#79b8ff>0</span><span>][</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 9</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> grid</span><span style=color:#f97583> ==</span><span> [[</span><span style=color:#79b8ff>9</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>], [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>]]</span></span>
+<span class=giallo-l><span>    nums</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> keep_evens(nums)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span><span style=color:#f97583> and</span><span> nums</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span></span>
+<span class=giallo-l><span>    adders</span><span style=color:#f97583> =</span><span> make_adders([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [f(</span><span style=color:#79b8ff>10</span><span>)</span><span style=color:#f97583> for</span><span> f</span><span style=color:#f97583> in</span><span> adders]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>11</span><span>,</span><span style=color:#79b8ff> 12</span><span>,</span><span style=color:#79b8ff> 13</span><span>]</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"[ok] Task 2  all four silent bugs fixed"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Task 3: closures & key functions</span></span>
+<span class=giallo-l><span>    c1, c2</span><span style=color:#f97583> =</span><span> make_counter(), make_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> (c1(), c1(), c2())</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 1</span><span>)</span></span>
+<span class=giallo-l><span>    people</span><span style=color:#f97583> =</span><span> [{</span><span style=color:#9ecbff>"name"</span><span>:</span><span style=color:#9ecbff> "ann"</span><span>,</span><span style=color:#9ecbff> "age"</span><span>:</span><span style=color:#79b8ff> 30</span><span>}, {</span><span style=color:#9ecbff>"name"</span><span>:</span><span style=color:#9ecbff> "bo"</span><span>,</span><span style=color:#9ecbff> "age"</span><span>:</span><span style=color:#79b8ff> 25</span><span>}]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [p[</span><span style=color:#9ecbff>"name"</span><span>]</span><span style=color:#f97583> for</span><span> p</span><span style=color:#f97583> in</span><span> sort_records(people,</span><span style=color:#f97583> lambda</span><span> p: p[</span><span style=color:#9ecbff>"age"</span><span>])]</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "bo"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "ann"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"[ok] Task 3  closures (nonlocal) & lambda key functions"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Task 4: the decorator kit</span></span>
+<span class=giallo-l><span>    flaky_calls: list[</span><span style=color:#79b8ff>int</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>,</span><span style=color:#ffab70> exceptions</span><span style=color:#f97583>=</span><span>(</span><span style=color:#79b8ff>ValueError</span><span>,))</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> flaky</span><span>() -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>        flaky_calls.append(</span><span style=color:#79b8ff>1</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> len</span><span>(flaky_calls)</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 3</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"transient"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#9ecbff> "recovered"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flaky()</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "recovered"</span><span style=color:#f97583> and</span><span style=color:#79b8ff> len</span><span>(flaky_calls)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#ffab70> exceptions</span><span style=color:#f97583>=</span><span>(</span><span style=color:#79b8ff>ValueError</span><span>,))</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> hopeless</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> KeyError</span><span>(</span><span style=color:#9ecbff>"never caught — wrong exception type"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        hopeless()</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> KeyError</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        pass</span></span>
+<span class=giallo-l><span style=color:#f97583>    else</span><span>:</span><span style=color:#6a737d>  # pragma: no cover</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> AssertionError</span><span>(</span><span style=color:#9ecbff>"KeyError should propagate"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> always_fails</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"boom"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        always_fails()</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> ValueError</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        pass</span></span>
+<span class=giallo-l><span style=color:#f97583>    else</span><span>:</span><span style=color:#6a737d>  # pragma: no cover</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> AssertionError</span><span>(</span><span style=color:#9ecbff>"ValueError should be re-raised"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    samples: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span><span>(</span><span style=color:#ffab70>sink</span><span style=color:#f97583>=</span><span>samples,</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"slow_add"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> slow_add</span><span>(a:</span><span style=color:#79b8ff> int</span><span>, b:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> a</span><span style=color:#f97583> +</span><span> b</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> slow_add(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 5</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(samples)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> samples[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> >=</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> slow_add.last_elapsed</span><span style=color:#f97583> ==</span><span> samples[</span><span style=color:#f97583>-</span><span style=color:#79b8ff>1</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> slow_add.</span><span style=color:#79b8ff>__name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "slow_add"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> bare_timed</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Bare @timed usage."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> bare_timed()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> bare_timed.</span><span style=color:#79b8ff>__name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "bare_timed"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> bare_timed.</span><span style=color:#79b8ff>__doc__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "Bare @timed usage."</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"[ok] Task 4  @retry and @timed (wraps, options, bare usage)"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # Task 5: functools showcase</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> fib(</span><span style=color:#79b8ff>90</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2880067194370816120</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value(</span><span style=color:#9ecbff>"hi"</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '"hi"'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value(</span><span style=color:#79b8ff>3.5</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "3.5"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#9ecbff> "a"</span><span>, [</span><span style=color:#79b8ff>2</span><span>]])</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '[1, "a", [2]]'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value({</span><span style=color:#9ecbff>"k"</span><span>: [</span><span style=color:#79b8ff>1</span><span>]})</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '{"k": [1]}'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value((</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>))</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "(1, 2)"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> (square(</span><span style=color:#79b8ff>5</span><span>), cube(</span><span style=color:#79b8ff>3</span><span>))</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>25</span><span>,</span><span style=color:#79b8ff> 27</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"[ok] Task 5  functools: cache, singledispatch, partial"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>All self-demo checks passed."</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> SystemExit</span><span>(_demo())</span></span></code></pre></details><h2 id=Test_Suite_(tests/)>Test Suite (<code>tests/</code>)</h2><details><summary>View <code>lesson3/tests/test_bug_hunt_decorators.py</code></summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Tests for Lesson 3: signatures, silent bugs, closures, decorators, functools."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> functools</span></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> time</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> Any</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> pytest</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> lesson3.answer.bug_hunt_decorators</span><span style=color:#f97583> import</span><span> (</span></span>
+<span class=giallo-l><span>    append_task,</span></span>
+<span class=giallo-l><span>    cube,</span></span>
+<span class=giallo-l><span>    fib,</span></span>
+<span class=giallo-l><span>    flex,</span></span>
+<span class=giallo-l><span>    format_value,</span></span>
+<span class=giallo-l><span>    keep_evens,</span></span>
+<span class=giallo-l><span>    make_adders,</span></span>
+<span class=giallo-l><span>    make_counter,</span></span>
+<span class=giallo-l><span>    make_grid,</span></span>
+<span class=giallo-l><span>    merge_defaults,</span></span>
+<span class=giallo-l><span>    power,</span></span>
+<span class=giallo-l><span>    retry,</span></span>
+<span class=giallo-l><span>    sort_records,</span></span>
+<span class=giallo-l><span>    square,</span></span>
+<span class=giallo-l><span>    timed,</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 1: signatures & argument passing</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_flex_full_call</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flex(</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#ffab70> flag</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>,</span><span style=color:#ffab70> extra</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"x"</span><span>)</span><span style=color:#f97583> ==</span><span> (</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        1</span><span>,</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        2</span><span>,</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        3</span><span>,</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#79b8ff>4</span><span>,</span><span style=color:#79b8ff> 5</span><span>),</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        True</span><span>,</span></span>
+<span class=giallo-l><span>        {</span><span style=color:#9ecbff>"extra"</span><span>:</span><span style=color:#9ecbff> "x"</span><span>},</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_flex_defaults</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flex(</span><span style=color:#79b8ff>1</span><span>)</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 10</span><span>,</span><span style=color:#79b8ff> 20</span><span>, (),</span><span style=color:#79b8ff> False</span><span>, {})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.mark.parametrize</span><span>(</span><span style=color:#9ecbff>"bad_call"</span><span>, [</span><span style=color:#f97583>lambda</span><span>: flex(</span><span style=color:#ffab70>a</span><span style=color:#f97583>=</span><span style=color:#79b8ff>1</span><span>)])</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_flex_enforces_marker_rules</span><span>(bad_call: Callable[[], Any]) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>TypeError</span><span>):</span></span>
+<span class=giallo-l><span>        bad_call()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_flex_surplus_keyword_lands_in_kwargs</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # PEP 570 nuance: with **kwargs present, a keyword that matches a</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # positional-only parameter name is collected by kwargs — no TypeError.</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flex(</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#ffab70> b</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 10</span><span>,</span><span style=color:#79b8ff> 20</span><span>, (),</span><span style=color:#79b8ff> False</span><span>, {</span><span style=color:#9ecbff>"b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_flex_surplus_positional_lands_in_args_not_flag</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # With *args present, a surplus positional can NEVER reach the</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # keyword-only `flag` — it is collected by args instead.</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flex(</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> True</span><span>)</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>, (</span><span style=color:#79b8ff>True</span><span>,),</span><span style=color:#79b8ff> False</span><span>, {})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_merge_defaults_and_no_mutation</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    user</span><span style=color:#f97583> =</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>}</span></span>
+<span class=giallo-l><span>    defaults</span><span style=color:#f97583> =</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> merge_defaults(user, defaults)</span><span style=color:#f97583> ==</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#9ecbff> "b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> user</span><span style=color:#f97583> ==</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 1</span><span>}</span><span style=color:#f97583> and</span><span> defaults</span><span style=color:#f97583> ==</span><span> {</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "b"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 2: the four classic silent bugs</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_append_task_no_shared_default</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    first</span><span style=color:#f97583> =</span><span> append_task(</span><span style=color:#9ecbff>"a"</span><span>)</span></span>
+<span class=giallo-l><span>    second</span><span style=color:#f97583> =</span><span> append_task(</span><span style=color:#9ecbff>"b"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> first</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> second</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"b"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> first</span><span style=color:#f97583> is not</span><span> second</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_append_task_appends_into_caller_list</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    tasks</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"seed"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> append_task(</span><span style=color:#9ecbff>"more"</span><span>, tasks)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"seed"</span><span>,</span><span style=color:#9ecbff> "more"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> tasks</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"seed"</span><span>,</span><span style=color:#9ecbff> "more"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_append_task_empty_list_not_hijacked</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    tasks: list[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span>    append_task(</span><span style=color:#9ecbff>"x"</span><span>, tasks)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> tasks</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"x"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_make_grid_rows_independent</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    grid</span><span style=color:#f97583> =</span><span> make_grid(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> grid</span><span style=color:#f97583> ==</span><span> [[</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>], [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>]]</span></span>
+<span class=giallo-l><span>    grid[</span><span style=color:#79b8ff>0</span><span>][</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 9</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> grid</span><span style=color:#f97583> ==</span><span> [[</span><span style=color:#79b8ff>9</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>], [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#79b8ff> 0</span><span>]]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_make_grid_shape_and_fresh_rows</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    grid</span><span style=color:#f97583> =</span><span> make_grid(</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#79b8ff> 2</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(grid)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> all</span><span>(</span><span style=color:#79b8ff>len</span><span>(row)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span><span style=color:#f97583> for</span><span> row</span><span style=color:#f97583> in</span><span> grid)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> all</span><span>(row</span><span style=color:#f97583> is not</span><span> grid[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> for</span><span> row</span><span style=color:#f97583> in</span><span> grid[</span><span style=color:#79b8ff>1</span><span>:])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_keep_evens_returns_new_list_and_input_untouched</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    nums</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> keep_evens(nums)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> nums</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#79b8ff> 6</span><span>]</span><span style=color:#6a737d>  # the buggy version lost values here</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_keep_evens_empty_and_all_odd</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> keep_evens([])</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> keep_evens([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 5</span><span>])</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_make_adders_no_late_binding</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    adders</span><span style=color:#f97583> =</span><span> make_adders([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [f(</span><span style=color:#79b8ff>10</span><span>)</span><span style=color:#f97583> for</span><span> f</span><span style=color:#f97583> in</span><span> adders]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>11</span><span>,</span><span style=color:#79b8ff> 12</span><span>,</span><span style=color:#79b8ff> 13</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> adders[</span><span style=color:#79b8ff>0</span><span>](</span><span style=color:#79b8ff>0</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> adders[</span><span style=color:#79b8ff>2</span><span>](</span><span style=color:#79b8ff>0</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_make_adders_empty</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> make_adders([])</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 3: closures & key functions</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_make_counter_independent_closures</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    c1, c2</span><span style=color:#f97583> =</span><span> make_counter(), make_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> c1()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> c1()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> c2()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span style=color:#6a737d>  # fresh state, not shared</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> c1()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_sort_records_lambda_key_and_reverse</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    people</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span>        {</span><span style=color:#9ecbff>"name"</span><span>:</span><span style=color:#9ecbff> "ann"</span><span>,</span><span style=color:#9ecbff> "age"</span><span>:</span><span style=color:#79b8ff> 30</span><span>},</span></span>
+<span class=giallo-l><span>        {</span><span style=color:#9ecbff>"name"</span><span>:</span><span style=color:#9ecbff> "bo"</span><span>,</span><span style=color:#9ecbff> "age"</span><span>:</span><span style=color:#79b8ff> 25</span><span>},</span></span>
+<span class=giallo-l><span>        {</span><span style=color:#9ecbff>"name"</span><span>:</span><span style=color:#9ecbff> "cy"</span><span>,</span><span style=color:#9ecbff> "age"</span><span>:</span><span style=color:#79b8ff> 28</span><span>},</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span>    by_age</span><span style=color:#f97583> =</span><span> sort_records(people,</span><span style=color:#f97583> lambda</span><span> p: p[</span><span style=color:#9ecbff>"age"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [p[</span><span style=color:#9ecbff>"name"</span><span>]</span><span style=color:#f97583> for</span><span> p</span><span style=color:#f97583> in</span><span> by_age]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"bo"</span><span>,</span><span style=color:#9ecbff> "cy"</span><span>,</span><span style=color:#9ecbff> "ann"</span><span>]</span></span>
+<span class=giallo-l><span>    by_age_desc</span><span style=color:#f97583> =</span><span> sort_records(people,</span><span style=color:#f97583> lambda</span><span> p: p[</span><span style=color:#9ecbff>"age"</span><span>],</span><span style=color:#ffab70> reverse</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [p[</span><span style=color:#9ecbff>"name"</span><span>]</span><span style=color:#f97583> for</span><span> p</span><span style=color:#f97583> in</span><span> by_age_desc]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"ann"</span><span>,</span><span style=color:#9ecbff> "cy"</span><span>,</span><span style=color:#9ecbff> "bo"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_sort_records_returns_new_list</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    people</span><span style=color:#f97583> =</span><span> [{</span><span style=color:#9ecbff>"n"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}, {</span><span style=color:#9ecbff>"n"</span><span>:</span><span style=color:#79b8ff> 1</span><span>}]</span></span>
+<span class=giallo-l><span>    result</span><span style=color:#f97583> =</span><span> sort_records(people,</span><span style=color:#f97583> lambda</span><span> p: p[</span><span style=color:#9ecbff>"n"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> result[</span><span style=color:#79b8ff>0</span><span>][</span><span style=color:#9ecbff>"n"</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> people[</span><span style=color:#79b8ff>0</span><span>][</span><span style=color:#9ecbff>"n"</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span><span style=color:#6a737d>  # original order untouched</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_sort_records_with_itemgetter</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    from</span><span> operator</span><span style=color:#f97583> import</span><span> itemgetter</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    pairs</span><span style=color:#f97583> =</span><span> [{</span><span style=color:#9ecbff>"k"</span><span>:</span><span style=color:#9ecbff> "b"</span><span>}, {</span><span style=color:#9ecbff>"k"</span><span>:</span><span style=color:#9ecbff> "a"</span><span>}]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [p[</span><span style=color:#9ecbff>"k"</span><span>]</span><span style=color:#f97583> for</span><span> p</span><span style=color:#f97583> in</span><span> sort_records(pairs, itemgetter(</span><span style=color:#9ecbff>"k"</span><span>))]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 4: the decorator kit</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_succeeds_after_transient_failures</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    calls: list[</span><span style=color:#79b8ff>int</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>5</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>,</span><span style=color:#ffab70> exceptions</span><span style=color:#f97583>=</span><span>(</span><span style=color:#79b8ff>ValueError</span><span>,))</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> flaky</span><span>() -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>        calls.append(</span><span style=color:#79b8ff>1</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> len</span><span>(calls)</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 3</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"transient"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#9ecbff> "recovered"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flaky()</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "recovered"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(calls)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_reraises_last_exception_when_exhausted</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    calls: list[</span><span style=color:#79b8ff>int</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> always_fails</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        calls.append(</span><span style=color:#79b8ff>1</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"boom </span><span style=color:#79b8ff>{len</span><span>(calls)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"boom 3"</span><span>):</span></span>
+<span class=giallo-l><span>        always_fails()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(calls)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_only_catches_requested_exceptions</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>,</span><span style=color:#ffab70> exceptions</span><span style=color:#f97583>=</span><span>(</span><span style=color:#79b8ff>ValueError</span><span>,))</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> wrong_kind</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> KeyError</span><span>(</span><span style=color:#9ecbff>"not a ValueError"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>KeyError</span><span>):</span></span>
+<span class=giallo-l><span>        wrong_kind()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_forwards_arguments_and_return_value</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    seen: list[tuple[Any,</span><span style=color:#79b8ff> ...</span><span>]]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> add</span><span>(a:</span><span style=color:#79b8ff> int</span><span>, b:</span><span style=color:#79b8ff> int</span><span>,</span><span style=color:#f97583> *</span><span>, bump:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span>        seen.append((a, b, bump))</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> len</span><span>(seen)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"once"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> a</span><span style=color:#f97583> +</span><span> b</span><span style=color:#f97583> +</span><span> bump</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> add(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#ffab70> bump</span><span style=color:#f97583>=</span><span style=color:#79b8ff>10</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 15</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> seen</span><span style=color:#f97583> ==</span><span> [(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 10</span><span>), (</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 10</span><span>)]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_bare_usage_and_metadata</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> documented</span><span>() -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Original docstring."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#9ecbff> "ok"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented()</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "ok"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented.</span><span style=color:#79b8ff>__name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "documented"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented.</span><span style=color:#79b8ff>__doc__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "Original docstring."</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_retry_sleeps_between_tries_only</span><span>(monkeypatch: pytest.MonkeyPatch) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    sleeps: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span>    monkeypatch.setattr(time,</span><span style=color:#9ecbff> "sleep"</span><span>, sleeps.append)</span></span>
+<span class=giallo-l><span>    calls: list[</span><span style=color:#79b8ff>int</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.5</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> flaky</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span>        calls.append(</span><span style=color:#79b8ff>1</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> len</span><span>(calls)</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 3</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"transient"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> 7</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flaky()</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 7</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> sleeps</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0.5</span><span>,</span><span style=color:#79b8ff> 0.5</span><span>]</span><span style=color:#6a737d>  # never after the last try</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_timed_records_into_sink_and_wrapper</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    samples: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span><span>(</span><span style=color:#ffab70>sink</span><span style=color:#f97583>=</span><span>samples,</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"slow_add"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> slow_add</span><span>(a:</span><span style=color:#79b8ff> int</span><span>, b:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> a</span><span style=color:#f97583> +</span><span> b</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> slow_add(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 3</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 5</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(samples)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span><span style=color:#f97583> and</span><span> samples[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> >=</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> slow_add.last_elapsed</span><span style=color:#f97583> ==</span><span> samples[</span><span style=color:#f97583>-</span><span style=color:#79b8ff>1</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_timed_measures_real_elapsed_time</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    samples: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span><span>(</span><span style=color:#ffab70>sink</span><span style=color:#f97583>=</span><span>samples)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> sleeper</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        time.sleep(</span><span style=color:#79b8ff>0.01</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    sleeper()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> samples[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> >=</span><span style=color:#79b8ff> 0.01</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_timed_measures_even_when_function_raises</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    samples: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span><span>(</span><span style=color:#ffab70>sink</span><span style=color:#f97583>=</span><span>samples)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> boom</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"boom"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"boom"</span><span>):</span></span>
+<span class=giallo-l><span>        boom()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(samples)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_timed_metadata_preserved</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> documented</span><span>(a:</span><span style=color:#79b8ff> int</span><span>) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Adds one."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> a</span><span style=color:#f97583> +</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented(</span><span style=color:#79b8ff>1</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented.</span><span style=color:#79b8ff>__name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "documented"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> documented.</span><span style=color:#79b8ff>__doc__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "Adds one."</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_decorators_stacked</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    samples: list[</span><span style=color:#79b8ff>float</span><span>]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @retry</span><span>(</span><span style=color:#ffab70>attempts</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#ffab70> delay</span><span style=color:#f97583>=</span><span style=color:#79b8ff>0.0</span><span>)</span></span>
+<span class=giallo-l><span style=color:#b392f0>    @timed</span><span>(</span><span style=color:#ffab70>sink</span><span style=color:#f97583>=</span><span>samples)</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> flaky_once</span><span>() -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#9ecbff>"always"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>):</span></span>
+<span class=giallo-l><span>        flaky_once()</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # inner @timed ran on every attempt</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> len</span><span>(samples)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> flaky_once.</span><span style=color:#79b8ff>__name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "flaky_once"</span><span style=color:#6a737d>  # wraps through the stack</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># Task 5: functools showcase</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_fib_cache_makes_recursion_fast</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    start</span><span style=color:#f97583> =</span><span> time.perf_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> fib(</span><span style=color:#79b8ff>90</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2880067194370816120</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> time.perf_counter()</span><span style=color:#f97583> -</span><span> start</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 1.0</span><span style=color:#6a737d>  # without @cache this is ~2^90 calls</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_fib_small_values</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [fib(i)</span><span style=color:#f97583> for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(</span><span style=color:#79b8ff>10</span><span>)]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#79b8ff> 5</span><span>,</span><span style=color:#79b8ff> 8</span><span>,</span><span style=color:#79b8ff> 13</span><span>,</span><span style=color:#79b8ff> 21</span><span>,</span><span style=color:#79b8ff> 34</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_value_dispatch</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value(</span><span style=color:#9ecbff>"hi"</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '"hi"'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value(</span><span style=color:#79b8ff>42</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "42"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value(</span><span style=color:#79b8ff>3.5</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "3.5"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value([</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#9ecbff> "a"</span><span>, [</span><span style=color:#79b8ff>2</span><span>]])</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '[1, "a", [2]]'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value({</span><span style=color:#9ecbff>"k"</span><span>: [</span><span style=color:#79b8ff>1</span><span>]})</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> '{"k": [1]}'</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_value((</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>))</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "(1, 2)"</span><span style=color:#6a737d>  # unregistered -> fallback repr</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_power_and_partial_derivatives</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> power(</span><span style=color:#79b8ff>2</span><span>,</span><span style=color:#79b8ff> 10</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1024</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> square(</span><span style=color:#79b8ff>5</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 25</span><span style=color:#f97583> and</span><span> cube(</span><span style=color:#79b8ff>3</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 27</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> square.keywords</span><span style=color:#f97583> ==</span><span> {</span><span style=color:#9ecbff>"exponent"</span><span>:</span><span style=color:#79b8ff> 2</span><span>}</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#79b8ff> isinstance</span><span>(square, functools.partial)</span></span></code></pre></details></article><div class="mt-10 pt-6 border-t surface-border flex items-center justify-between text-xs text-muted" id=auto-complete-sentinel><span id=sentinel-status-msg>Reached end of section — progress recorded automatically.</span></div><nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3"><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1" href=https://nemokaul.github.io/py/lesson-03/handout><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">← Previous</span> <span class="text-sm font-semibold truncate" id=prev-link-title>Previous Section</span> </a><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1 sm:text-right" href=https://nemokaul.github.io/py/lesson-04/outline><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Next →</span> <span class="text-sm font-semibold truncate" id=next-link-title>Next Section</span></a></nav></div></main><aside class="hidden xl:block w-60 shrink-0" id=desktop-toc><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 text-xs"><div class="font-bold uppercase tracking-wider text-muted mb-3">On this page</div><nav class=space-y-1.5 id=desktop-toc-list></nav></div></aside></div><div aria-label="Search course" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6 pt-12 sm:pt-20" aria-modal=true id=search-modal role=dialog><div class="w-full max-w-2xl rounded-xl border surface-border surface-bg shadow-2xl overflow-hidden flex flex-col max-h-[82dvh]"><div class="flex items-center gap-2 px-4 py-3 border-b surface-border"><svg class="w-4 h-4 text-muted shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><input class="w-full bg-transparent text-sm outline-none" placeholder="Search lessons, topics, or concepts..." autocomplete=off id=search-input type=search><button class="px-2 py-1 text-xs rounded border surface-border text-muted cursor-pointer" data-close-modal type=button>Esc</button></div><div class="overflow-y-auto divide-y surface-border p-2 text-sm" id=search-results></div></div></div><div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" aria-labelledby=backup-modal-title aria-modal=true id=backup-modal role=dialog><div class="w-full max-w-md rounded-xl border surface-border surface-bg shadow-2xl p-5 sm:p-6"><div class="flex items-center justify-between pb-3 border-b surface-border mb-4"><h3 class="font-bold text-sm" id=backup-modal-title>Course Progress Backup & Reset</h3><button class="text-muted text-xl leading-none px-2 py-1 cursor-pointer" data-close-modal type=button>×</button></div><p class="text-xs text-muted mb-4 leading-relaxed">Progress is saved automatically as you read each page to completion. Export a JSON backup to sync across devices, or reset if you want a fresh start.<div class=space-y-2.5><button class="w-full px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors" id=btn-export-progress type=button>Export Progress (JSON)</button><label class="w-full flex items-center justify-center px-4 py-2.5 rounded-lg border surface-border surface-secondary hover:opacity-90 text-xs font-semibold cursor-pointer transition-colors"><span>Import Progress Backup</span> <input accept=.json class=hidden id=import-progress-input type=file></label><button class="w-full px-4 py-2 rounded-lg border border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs font-semibold cursor-pointer transition-colors" id=btn-reset-progress type=button>Reset All Progress</button></div></div></div><div class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-auto z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300" id=completion-toast><div class="px-4 py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-600 text-white text-xs font-semibold shadow-lg flex items-center justify-center gap-2"><span>✓</span><span id=completion-toast-text>Page completed</span></div></div>

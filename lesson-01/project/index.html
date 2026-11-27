@@ -1,0 +1,816 @@
+<!doctype html><html class=scroll-smooth data-theme=light lang=en><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Lesson 1: Modern Python Tooling, Object Model & Core Syntax Refresher — Project — Python Full Track</title><meta content="Interactive 14-lesson Python 3.12+ companion site for AI Engineering, Backend & Interviews — with automatic reading progress." name=description><link href=https://nemokaul.github.io/py/favicons/favicon-16x16.png rel=icon type=image/png><meta content=https://nemokaul.github.io/py/ name=base-url><script>window.BASE_URL="https://nemokaul.github.io/py",function(){try{var n=localStorage.getItem("python_full_track_state_v1"),e=n?JSON.parse(n).preferences||{}:{},t=e.theme||localStorage.getItem("pft_theme")||"light";["light","sepia","dark","black"].includes(t)||(t="light"),document.documentElement.setAttribute("data-theme",t),document.documentElement.classList.toggle("dark",t==="dark"||t==="black"),e.fontFamily&&document.documentElement.setAttribute("data-reader-font",e.fontFamily),e.width&&document.documentElement.setAttribute("data-reader-width",e.width),e.fontSize&&document.documentElement.style.setProperty("--reader-font-size",e.fontSize+"px")}catch{}}()</script><link href=https://nemokaul.github.io/py/styles/main.css rel=stylesheet><link href="https://nemokaul.github.io/py/css/course.css?v=1" rel=stylesheet><script src="https://nemokaul.github.io/py/js/course-data.js?v=1"></script><script src="https://nemokaul.github.io/py/js/course-reader.js?v=1" defer></script><body class="min-h-[100dvh] flex flex-col antialiased surface-bg"><div data-page-title="Lesson 1: Modern Python Tooling, Object Model & Core Syntax Refresher — Project" class=hidden data-doc-type=project data-lesson-number=1 data-lesson-slug=lesson-01 data-next-url=/lesson-02/outline/ data-page-id=lesson-01-project data-prev-url=/lesson-01/handout/ id=page-meta></div><header class="sticky top-0 z-30 border-b surface-border surface-bg/95 backdrop-blur-md"><div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><button aria-label="Open course navigation" class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer shrink-0" id=btn-mobile-drawer type=button><svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><a class="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm shrink-0 hover:opacity-80" href=https://nemokaul.github.io/py> <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-600 text-white text-[11px] font-mono">Py</span> <span class="hidden sm:inline">Course</span> </a><span class="text-muted text-xs">/</span><span class="text-xs sm:text-sm font-semibold truncate">Lesson 1</span><span class="text-muted text-xs hidden sm:inline">/</span><span class="text-xs text-muted hidden sm:inline shrink-0">Project</span></div><div class="flex items-center gap-1.5 sm:gap-2 shrink-0"><div class="flex items-center gap-1.5 px-2 py-1 rounded-full border surface-border surface-secondary text-[11px] font-mono"><span class="font-semibold text-emerald-600 dark:text-emerald-400" id=top-progress-pct>0%</span><div class="hidden sm:block w-12 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full bg-emerald-500 transition-all duration-300" id=top-progress-bar style=width:0%></div></div></div><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Search (Ctrl+K)" id=btn-open-search type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><div class=relative><button class="px-2 py-1.5 rounded-lg text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Reading Preferences" id=btn-prefs-toggle type=button>Aa</button><div class="hidden absolute right-0 mt-2 w-64 rounded-xl border surface-border surface-bg shadow-xl p-4 space-y-3 z-40 text-xs" id=prefs-popover><div><div class="font-semibold mb-1.5">Theme</div><div class="grid grid-cols-4 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=light type=button>Light</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=sepia type=button>Sepia</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=dark type=button>Dark</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=black type=button>OLED</button></div></div><div><div class="font-semibold mb-1.5">Font</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=sans type=button>Sans</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=serif type=button>Serif</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=mono type=button>Mono</button></div></div><div class="flex items-center justify-between"><span class=font-semibold>Text Size</span><div class="flex items-center gap-1.5"><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-dec type=button>-</button><span class="w-8 text-center font-mono" id=font-size-label>17</span><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-inc type=button>+</button></div></div><div><div class="font-semibold mb-1.5">Width</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=narrow type=button>Narrow</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=normal type=button>Normal</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=wide type=button>Wide</button></div></div></div></div><button class="hidden lg:inline-flex p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Focus Mode (Shift+F)" id=btn-focus-mode type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0-5 5M4 16v4m0 0h4m-4 0 5-5m11 5-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Backup & Reset Progress" id=btn-open-backup type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4-4 4m0 0-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button></div></div></header><div class="fixed inset-0 z-40 bg-black/50 hidden lg:hidden" id=mobile-drawer-backdrop></div><aside class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] surface-bg border-r surface-border transform -translate-x-full transition-transform duration-200 flex flex-col lg:hidden" id=mobile-drawer><div class="h-13 px-4 border-b surface-border flex items-center justify-between"><span class="font-bold text-sm">Course Navigation</span><button class="p-2 text-xl leading-none text-muted cursor-pointer" id=btn-close-drawer type=button>×</button></div><div class="flex-1 overflow-y-auto p-3 space-y-2 text-sm" id=mobile-sidebar-nav></div></aside><div class="flex-1 max-w-[1600px] w-full mx-auto flex"><aside class="hidden lg:block w-72 shrink-0 border-r surface-border" id=desktop-sidebar><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 space-y-2 text-sm" id=desktop-sidebar-nav></div></aside><main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-10"><div class=mx-auto style=max-width:var(--reader-max-width)><div class="mb-6 pb-5 border-b surface-border space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-semibold">Lesson 1</span><span class=text-muted>~22 min read</span></div><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border surface-border text-xs font-medium" id=page-status-pill><span class=status-dot data-status=in_progress></span> <span id=page-status-text>Reading — auto-completes at end</span></span></div><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Lesson 1: Modern Python Tooling, Object Model & Core Syntax Refresher — Project</h1><div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border surface-border surface-secondary text-xs sm:text-sm font-semibold"><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-01/outline><span class=status-dot data-page-dot=lesson-01-outline></span> <span>Outline</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-01/handout><span class=status-dot data-page-dot=lesson-01-handout></span> <span>Handout</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors surface-bg shadow-xs" href=https://nemokaul.github.io/py/lesson-01/project><span class=status-dot data-page-dot=lesson-01-project></span> <span>Project</span></a></div><details class="xl:hidden rounded-xl border surface-border surface-secondary px-3.5 py-2.5 text-xs" id=mobile-toc-details><summary class="font-semibold cursor-pointer">On this page</summary><nav class="mt-2 space-y-1.5 pl-1" id=mobile-toc-list></nav></details></div><article class=course-prose id=reader-article><h2 id=Project:_Log-Line_Normalizer_—_mixed-encoding_log_cleanup_with_modern_core_syntax>Project: Log-Line Normalizer — mixed-encoding log cleanup with modern core syntax</h2><h3 id=What_you_will_learn>What you will learn</h3><p>Through this project, you will experience first-hand the application of Python 3.12+ core syntax in a realistic text-processing tool: <code>uv</code> project workflow and the <code>if __name__ == "__main__":</code> entry-point guard, object references and mutability (<code>==</code> vs <code>is</code>, shallow vs deep copy), <code>Decimal</code> exact arithmetic, string methods and f-string formatting sugar (<code>!r</code>, <code>f"{x=}"</code>, format specs), <code>bytes</code> vs <code>str</code> decoding, and modern control flow (<code>enumerate</code>, <code>zip(strict=True)</code>, the walrus operator <code>:=</code>, <code>match</code>/<code>case</code>).<h3 id=Environment_preparation>Environment preparation</h3><ul><li>Operating environment: any OS with <a href=https://docs.astral.sh/uv/ rel=external>uv</a> installed and Python 3.12+<li>From the repo root, sync the project environment:<ul><li><code>uv sync</code></ul><li>Verify your toolchain (no activation needed — <code>uv run</code> handles it):<ul><li><code>uv run python --version</code> → 3.12+<li><code>uv run ruff check lesson1</code> and <code>uv run ruff format --check lesson1</code></ul><li>Required API Key/Account: none — this project is fully offline.</ul><h3 id=Background_introduction>Background introduction</h3><p>You inherit an old service's log dump: a single file where UTF-8 lines sit next to legacy Latin-1 bytes, a BOM opens the file, levels appear as both <code>WARN</code> and <code>WARNING</code>, whitespace runs run wild, and some lines are comments or plain garbage. You will build the normalizer every future lesson's data pipeline will quietly rely on: parse each <code>LEVEL | timestamp | message</code> row, canonicalize it, and render it in three output styles — all with the modern syntax this lesson teaches.<p>The file you fill in is <code>lesson1/src/log_normalizer.py</code>. A complete, verified reference implementation lives in <code>lesson1/answer/log_normalizer.py</code> (try first, peek only when stuck), and <code>lesson1/tests/test_log_normalizer.py</code> is your automated acceptance harness.<h3 id=Task_breakdown>Task breakdown</h3><h4 id=Task_1:_Canonicalize_log_levels_with_match/case>Task 1: Canonicalize log levels with <code>match</code>/<code>case</code></h4><p><strong>Goal:</strong> implement <code>normalize_level(raw: str) -> str | None</code>.<p>Canonical levels are <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>. <code>WARN</code> maps to <code>WARNING</code>, <code>FATAL</code> to <code>CRITICAL</code>; anything else (including the empty string) returns <code>None</code>.<p><strong>Tips:</strong> strip and upper-case first, then a single <code>match</code> statement does all the work — an or-pattern (<code>"DEBUG" | "INFO" | ... as level</code>) lists the canonical levels, two singleton cases handle synonyms, and <code>case _:</code> returns <code>None</code>.<p><strong>Scaffolding code</strong> (already in <code>lesson1/src/log_normalizer.py</code>):<pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_level</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: use a match/case statement on raw.strip().upper()</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: an or-pattern ("DEBUG" | "INFO" | ...) can bind the matched value</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: the wildcard `case _:` returns None</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"normalize_level"</span><span>)</span></span></code></pre><h4 id=Task_2:_Decode_mixed-encoding_bytes_into_clean_text>Task 2: Decode mixed-encoding bytes into clean text</h4><p><strong>Goal:</strong> implement <code>decode_raw(raw: bytes) -> str</code> and <code>parse_log_line(line: str) -> Entry | None</code>.<p><code>decode_raw</code> tries UTF-8 and falls back to Latin-1 (which can never fail), then strips a UTF-8 BOM with <code>removeprefix("\ufeff")</code>. <code>parse_log_line</code> returns <code>None</code> for blank lines / <code>#</code> comments / unknown levels / rows that don't split into exactly 3 <code>|</code>-fields, replaces the timestamp's <code>T</code> with a space, and collapses all whitespace runs in the message to single spaces.<p><strong>Tips:</strong> <code>split("|", maxsplit=2)</code> keeps any later <code>|</code> inside the message; <code>" ".join(s.split())</code> is the one-line whitespace normalizer; the walrus operator fits <code>normalize_batch</code>'s loop: <code>if (parsed := parse_log_line(text)) is not None:</code>.<p><strong>Scaffolding code:</strong><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> decode_raw</span><span>(raw:</span><span style=color:#79b8ff> bytes</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: try raw.decode("utf-8") and catch UnicodeDecodeError</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: in the except branch, decode with "latin-1" (never fails)</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: finish with str.removeprefix("\\ufeff")</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"decode_raw"</span><span>)</span></span></code></pre><h4 id=Task_3:_Format_entries_three_ways_with_f-strings>Task 3: Format entries three ways with f-strings</h4><p><strong>Goal:</strong> implement <code>format_entry(entry, *, style="text")</code> and <code>format_report(entries, *, style="text")</code>.<p><code>format_entry</code> matches on the style: <code>"text"</code> uses format specs for fixed-width columns (<code>f"{timestamp:&lt;19} [{level:&lt;8}] {message}"</code>), <code>"pipe"</code> is <code>level|timestamp|message</code>, <code>"debug"</code> uses the <code>f"{x=}"</code> repr sugar — and any other style raises <code>ValueError</code>. <code>format_report</code> numbers rows with <code>enumerate(..., start=1)</code> right-aligned in 3 columns.<p><strong>Tips:</strong> format specs live after the expression (<code>{x:>3}</code>); <code>f"{x=}"</code> prints both the name and its repr — the fastest print-debugger in Python.<p><strong>Scaffolding code:</strong><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_entry</span><span>(entry: Entry,</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: unpack entry first: level, timestamp, message = entry</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: match on the style string; `case _:` raises ValueError</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"format_entry"</span><span>)</span></span></code></pre><h4 id=Task_4:_Batch_pipeline,_strict_pairing,_and_exact_averages>Task 4: Batch pipeline, strict pairing, and exact averages</h4><p><strong>Goal:</strong> implement <code>normalize_batch</code>, <code>normalize_stream</code>, <code>tag_sources</code>, <code>average_ms</code>, and <code>object_model_checklist</code>, then wire the demo <code>main()</code>.<ul><li><code>normalize_batch(lines)</code> mixes <code>str</code> and <code>bytes</code> inputs and skips junk.<li><code>normalize_stream(stream)</code> reads lazily with the walrus: <code>while line := stream.readline():</code>.<li><code>tag_sources(lines, sources)</code> pairs lines with tags via <code>zip(..., strict=True)</code> so a length mismatch <strong>raises</strong> instead of silently dropping data.<li><code>average_ms(samples)</code> averages durations <strong>exactly</strong> with <code>Decimal(str(sample))</code> (never <code>Decimal(float)</code>!), quantized to 3 decimal places; invalid samples raise <code>ValueError</code>.<li><code>object_model_checklist()</code> empirically proves the handout's object-model facts: aliasing, shallow-copy leakage, <code>deepcopy</code> isolation, <code>==</code> vs <code>is</code>, and the <code>0.1 + 0.2 != 0.3</code> float pitfall (vs <code>math.isclose</code>).<li><code>main()</code> assembles a small sample log, prints a text-style report, and demonstrates the checklist — guarded by <code>if __name__ == "__main__":</code>.</ul><p><strong>Scaffolding code:</strong><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> average_ms</span><span>(samples: Sequence[</span><span style=color:#79b8ff>float</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]) -> Decimal:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: from decimal import Decimal, InvalidOperation</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: Decimal(str(sample)) keeps 0.1 exact (Decimal(0.1) does not!)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"average_ms"</span><span>)</span></span></code></pre><h3 id=Reference_implementation>Reference implementation</h3><details><summary>Click to view the reference code (it is recommended to try it yourself first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 1 reference solution: Log-Line Normalizer (excerpt)."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Iterable, Sequence</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> copy</span><span style=color:#f97583> import</span><span> deepcopy</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> decimal</span><span style=color:#f97583> import</span><span> Decimal, InvalidOperation</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> math</span><span style=color:#f97583> import</span><span> isclose</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> TextIO</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>Entry</span><span style=color:#f97583> =</span><span> tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>KNOWN_LEVELS</span><span style=color:#f97583> =</span><span style=color:#79b8ff> frozenset</span><span>({</span><span style=color:#9ecbff>"DEBUG"</span><span>,</span><span style=color:#9ecbff> "INFO"</span><span>,</span><span style=color:#9ecbff> "WARNING"</span><span>,</span><span style=color:#9ecbff> "ERROR"</span><span>,</span><span style=color:#9ecbff> "CRITICAL"</span><span>})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_level</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    match</span><span> raw.strip().upper():</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "DEBUG"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "INFO"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "WARNING"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "ERROR"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "CRITICAL"</span><span style=color:#f97583> as</span><span> level:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span> level</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "WARN"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#9ecbff> "WARNING"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "FATAL"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#9ecbff> "CRITICAL"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span> _:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> decode_raw</span><span>(raw:</span><span style=color:#79b8ff> bytes</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> raw.decode(</span><span style=color:#9ecbff>"utf-8"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> UnicodeDecodeError</span><span>:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> raw.decode(</span><span style=color:#9ecbff>"latin-1"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> text.removeprefix(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\ufeff</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> parse_log_line</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -> Entry</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    stripped</span><span style=color:#f97583> =</span><span> line.strip()</span></span>
+<span class=giallo-l><span style=color:#f97583>    if not</span><span> stripped</span><span style=color:#f97583> or</span><span> stripped.startswith(</span><span style=color:#9ecbff>"#"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span>    parts</span><span style=color:#f97583> =</span><span> stripped.split(</span><span style=color:#9ecbff>"|"</span><span>,</span><span style=color:#ffab70> maxsplit</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> len</span><span>(parts)</span><span style=color:#f97583> !=</span><span style=color:#79b8ff> 3</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span>    raw_level, raw_timestamp, raw_message</span><span style=color:#f97583> =</span><span> parts</span></span>
+<span class=giallo-l><span>    level</span><span style=color:#f97583> =</span><span> normalize_level(raw_level)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span> level</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span>    timestamp</span><span style=color:#f97583> =</span><span> raw_timestamp.strip().replace(</span><span style=color:#9ecbff>"T"</span><span>,</span><span style=color:#9ecbff> " "</span><span>)</span></span>
+<span class=giallo-l><span>    message</span><span style=color:#f97583> =</span><span style=color:#9ecbff> " "</span><span>.join(raw_message.strip().split())</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> (level, timestamp, message)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_batch</span><span>(lines: Iterable[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>]) -> list[Entry]:</span></span>
+<span class=giallo-l><span>    entries: list[Entry]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> raw</span><span style=color:#f97583> in</span><span> lines:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> decode_raw(raw)</span><span style=color:#f97583> if</span><span style=color:#79b8ff> isinstance</span><span>(raw,</span><span style=color:#79b8ff> bytes</span><span>)</span><span style=color:#f97583> else</span><span> raw</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(text))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            entries.append(parsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> entries</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_stream</span><span>(stream: TextIO) -> list[Entry]:</span></span>
+<span class=giallo-l><span>    entries: list[Entry]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    while</span><span> line</span><span style=color:#f97583> :=</span><span> stream.readline():</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(line))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            entries.append(parsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> entries</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_entry</span><span>(entry: Entry,</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    level, timestamp, message</span><span style=color:#f97583> =</span><span> entry</span></span>
+<span class=giallo-l><span style=color:#f97583>    match</span><span> style:</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "text"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#f97583>:&lt;19</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> [</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#f97583>:&lt;8</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>] </span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "pipe"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>|</span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>|</span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "debug"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, </span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, </span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span> _:</span></span>
+<span class=giallo-l><span>            msg</span><span style=color:#f97583> = f</span><span style=color:#9ecbff>"unknown format style: </span><span style=color:#79b8ff>{</span><span>style</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(msg)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_report</span><span>(entries: Sequence[Entry],</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    rows</span><span style=color:#f97583> =</span><span> (format_entry(entry,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span>style)</span><span style=color:#f97583> for</span><span> entry</span><span style=color:#f97583> in</span><span> entries)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>.join(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>number</span><span style=color:#f97583>:>3</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>. </span><span style=color:#79b8ff>{</span><span>row</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> number, row</span><span style=color:#f97583> in</span><span style=color:#79b8ff> enumerate</span><span>(rows,</span><span style=color:#ffab70> start</span><span style=color:#f97583>=</span><span style=color:#79b8ff>1</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> tag_sources</span><span>(</span></span>
+<span class=giallo-l><span>    lines: Sequence[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>], sources: Sequence[</span><span style=color:#79b8ff>str</span><span>]</span></span>
+<span class=giallo-l><span>) -> list[tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]]:</span></span>
+<span class=giallo-l><span>    tagged: list[tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> raw, source</span><span style=color:#f97583> in</span><span style=color:#79b8ff> zip</span><span>(lines, sources,</span><span style=color:#ffab70> strict</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>):</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> decode_raw(raw)</span><span style=color:#f97583> if</span><span style=color:#79b8ff> isinstance</span><span>(raw,</span><span style=color:#79b8ff> bytes</span><span>)</span><span style=color:#f97583> else</span><span> raw</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(text))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            tagged.append((source,</span><span style=color:#f97583> *</span><span>parsed))</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> tagged</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> average_ms</span><span>(samples: Sequence[</span><span style=color:#79b8ff>float</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]) -> Decimal:</span></span>
+<span class=giallo-l><span style=color:#f97583>    if not</span><span> samples:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> Decimal(</span><span style=color:#9ecbff>"0.000"</span><span>)</span></span>
+<span class=giallo-l><span>    total</span><span style=color:#f97583> =</span><span> Decimal(</span><span style=color:#9ecbff>"0"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> sample</span><span style=color:#f97583> in</span><span> samples:</span></span>
+<span class=giallo-l><span style=color:#f97583>        try</span><span>:</span></span>
+<span class=giallo-l><span>            total</span><span style=color:#f97583> +=</span><span> Decimal(</span><span style=color:#79b8ff>str</span><span>(sample))</span></span>
+<span class=giallo-l><span style=color:#f97583>        except</span><span> InvalidOperation</span><span style=color:#f97583> as</span><span> exc:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"not a duration sample: </span><span style=color:#79b8ff>{</span><span>sample</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span><span style=color:#f97583> from</span><span> exc</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> (total</span><span style=color:#f97583> /</span><span style=color:#79b8ff> len</span><span>(samples)).quantize(Decimal(</span><span style=color:#9ecbff>"0.001"</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> object_model_checklist</span><span>() -> dict[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> bool</span><span>]:</span></span>
+<span class=giallo-l><span>    grid</span><span style=color:#f97583> =</span><span> [[</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>], [</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#79b8ff> 4</span><span>]]</span></span>
+<span class=giallo-l><span>    shallow</span><span style=color:#f97583> =</span><span> grid.copy()</span></span>
+<span class=giallo-l><span>    deep</span><span style=color:#f97583> =</span><span> deepcopy(grid)</span></span>
+<span class=giallo-l><span>    shallow[</span><span style=color:#79b8ff>0</span><span>].append(</span><span style=color:#79b8ff>99</span><span>)</span><span style=color:#6a737d>  # mutates the shared inner list!</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    first</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>]</span></span>
+<span class=giallo-l><span>    second</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> {</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "eq_true_but_is_false"</span><span>: first</span><span style=color:#f97583> ==</span><span> second</span><span style=color:#f97583> and</span><span> first</span><span style=color:#f97583> is not</span><span> second,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_copy_aliases_inner_lists"</span><span>: shallow[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> is</span><span> grid[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_mutation_leaks_through"</span><span>:</span><span style=color:#79b8ff> 99</span><span style=color:#f97583> in</span><span> grid[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "deep_copy_is_isolated"</span><span>:</span><span style=color:#79b8ff> 99</span><span style=color:#f97583> not in</span><span> deep[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_0.1_plus_0.2_is_not_0.3"</span><span>: (</span><span style=color:#79b8ff>0.1</span><span style=color:#f97583> +</span><span style=color:#79b8ff> 0.2</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 0.3</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_isclose_says_close"</span><span>: isclose(</span><span style=color:#79b8ff>0.1</span><span style=color:#f97583> +</span><span style=color:#79b8ff> 0.2</span><span>,</span><span style=color:#79b8ff> 0.3</span><span>),</span></span>
+<span class=giallo-l><span>    }</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>SAMPLE_LOG</span><span>: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"INFO | 2024-01-15T09:30:00 | user login ok"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    "warn|2024-01-15T09:31:12|  disk usage   at 87.5%  "</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"# comment lines are skipped"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>""</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"FATAL|2024-01-15T09:32:00|DB connection</span><span style=color:#79b8ff>\t</span><span style=color:#9ecbff>lost"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\xff</span><span style=color:#9ecbff> corrupt level|2024-01-15T09:33:00|never parsed"</span><span>,</span></span>
+<span class=giallo-l><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> main</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span>    entries</span><span style=color:#f97583> =</span><span> normalize_batch(</span><span style=color:#79b8ff>SAMPLE_LOG</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(format_report(entries,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"text"</span><span>))</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(format_entry(entries[</span><span style=color:#79b8ff>0</span><span>],</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"debug"</span><span>))</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"avg = </span><span style=color:#79b8ff>{</span><span>average_ms([</span><span style=color:#9ecbff>'12.5'</span><span>,</span><span style=color:#9ecbff> '3.75'</span><span>,</span><span style=color:#79b8ff> 1.0</span><span>])</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(object_model_checklist())</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> SystemExit</span><span>(main())</span></span></code></pre></details><h3 id=Acceptance_criteria>Acceptance criteria</h3><ul><li><input disabled type=checkbox> <code>uv run lesson1/src/log_normalizer.py</code> runs your implementation and prints a numbered, text-style report of normalized entries (no traceback).<li><input disabled type=checkbox> <code>uv run pytest lesson1/tests</code> passes — including the level synonyms, mixed-encoding decode, <code>zip(strict=True)</code> mismatch, and exact <code>Decimal</code> average cases.<li><input disabled type=checkbox> <code>uv run ruff check lesson1</code> and <code>uv run ruff format --check lesson1</code> both pass with zero findings.<li><input disabled type=checkbox> You can explain, without running code: why <code>grid.copy()</code> leaked the <code>99</code> into <code>grid</code>, why <code>0.1 + 0.2 != 0.3</code>, and what <code>zip(strict=True)</code> changed compared to plain <code>zip</code>.</ul><h3 id=Challenge_tasks_(optional)>Challenge tasks (optional)</h3><p>Advanced challenges above the basic tasks are for students who have room for learning to try:<ul><li>Challenge 1: Make <code>main()</code> a real CLI — read lines from <code>sys.stdin</code> (or a filename in <code>sys.argv</code>) and write the report to stdout, so <code>uv run lesson1/src/log_normalizer.py &lt; messy.log | head</code> works. No external libraries.<li>Challenge 2: Add a <code>"json"</code> style to <code>format_entry</code> using <code>json.dumps</code> (read the docs first — Lesson 6 goes deep), and extend the tests for it in your own <code>tests/</code> file.<li>Challenge 3: Write a benchmark comparing <code>"".join(parts)</code> vs <code>+=</code> string building over 100k chunks (use <code>time.perf_counter</code>), and record the speedup in a comment — you will formalize this in Lesson 9.</ul><hr><h2 id=Starter_Code_(src/)>Starter Code (<code>src/</code>)</h2><h3 id=lesson1/src/log_normalizer.py><code>lesson1/src/log_normalizer.py</code></h3><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 1 starter scaffolding: Log-Line Normalizer.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Your job is to replace every ``NotImplementedError`` below so that the</span></span>
+<span class=giallo-l><span style=color:#9ecbff>functions behave exactly as their docstrings describe. Each stub carries</span></span>
+<span class=giallo-l><span style=color:#9ecbff>``# </span><span style=color:#f97583>TODO</span><span style=color:#9ecbff>`` hints naming the tools you need.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run your work with::</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson1/src/log_normalizer.py</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Check it against the reference behavior with::</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run pytest lesson1/tests</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Iterable, Sequence</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> decimal</span><span style=color:#f97583> import</span><span> Decimal</span><span style=color:#6a737d>  # noqa: F401 — used in annotations; add InvalidOperation</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> TextIO</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>Entry</span><span style=color:#f97583> =</span><span> tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_level</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Canonicalize a log level token; return ``None`` if unrecognized.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Canonical levels: DEBUG, INFO, WARNING, ERROR, CRITICAL.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    Synonyms: "WARN" -> "WARNING", "FATAL" -> "CRITICAL".</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: use a match/case statement on raw.strip().upper()</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: an or-pattern ("DEBUG" | "INFO" | ...) can bind the matched value</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: the wildcard `case _:` returns None</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"normalize_level"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> decode_raw</span><span>(raw:</span><span style=color:#79b8ff> bytes</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Decode bytes as UTF-8, falling back to Latin-1 for legacy lines.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    A UTF-8 byte-order mark ("</span><span style=color:#79b8ff>\\</span><span style=color:#9ecbff>ufeff"), when present, must be stripped.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: try raw.decode("utf-8") and catch UnicodeDecodeError</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: in the except branch, decode with "latin-1" (never fails)</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: finish with str.removeprefix("\\ufeff")</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"decode_raw"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> parse_log_line</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -> Entry</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Parse one ``LEVEL | timestamp | message`` line into an ``Entry``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Returns ``None`` for blank lines, lines starting with "#", unknown</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    levels, and rows that do not split into exactly 3 "|" fields.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    The timestamp keeps its "T" replaced by a space; the message has all</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    internal whitespace runs collapsed to single spaces.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: strip the line first; truthiness (`if not stripped`) catches ""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: stripped.split("|", maxsplit=2) keeps later "|" inside the message</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: reuse normalize_level for the level field</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: build the message with " ".join(raw_message.strip().split())</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"parse_log_line"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_batch</span><span>(lines: Iterable[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>]) -> list[Entry]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Normalize a batch of raw lines (``str`` or ``bytes``), skipping junk."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: loop over lines; isinstance(raw, bytes) chooses decode vs. use-as-is</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: the walrus operator fits here:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>:   if (parsed := parse_log_line(text)) is not None:</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"normalize_batch"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_stream</span><span>(stream: TextIO) -> list[Entry]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Normalize lines lazily read from an open text stream."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: the idiomatic read loop is: while line := stream.readline():</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"normalize_stream"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_entry</span><span>(entry: Entry,</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Render one entry in the requested style via ``match``/``case``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Styles:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      - "text":  f"{timestamp:&lt;19} [{level:&lt;8}] {message}"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      - "pipe":  "level|timestamp|message"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      - "debug": the f"{x=}" repr sugar for each field, joined with ", "</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    Any other style must raise ValueError mentioning the bad style.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: unpack entry first: level, timestamp, message = entry</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: match on the style string; `case _:` raises ValueError</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"format_entry"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_report</span><span>(entries: Sequence[Entry],</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Number and join formatted entries into a printable report.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Each line looks like "  1. &lt;formatted entry>" (3-wide right-aligned</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    number, via enumerate(..., start=1)).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: enumerate the formatted rows with start=1</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"format_report"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> tag_sources</span><span>(</span></span>
+<span class=giallo-l><span>    lines: Sequence[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>], sources: Sequence[</span><span style=color:#79b8ff>str</span><span>]</span></span>
+<span class=giallo-l><span>) -> list[tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Pair each raw line with its source tag using ``zip(strict=True)``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Raises ValueError when the two sequences have different lengths.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    Unparseable lines are skipped (but still consume their source tag).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: zip(lines, sources, strict=True) — the strict flag is the point</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"tag_sources"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> average_ms</span><span>(samples: Sequence[</span><span style=color:#79b8ff>float</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]) -> Decimal:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Average duration samples exactly using ``Decimal``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    An empty sequence returns Decimal("0.000"). Invalid samples raise</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ValueError. The result is quantized to 3 decimal places.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: from decimal import Decimal, InvalidOperation</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: Decimal(str(sample)) keeps 0.1 exact (Decimal(0.1) does not!)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"average_ms"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> object_model_checklist</span><span>() -> dict[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> bool</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Empirically verify the object-model facts from the handout.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Must return exactly these keys with the values implied by their names:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      eq_true_but_is_false, shallow_copy_aliases_inner_lists,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      shallow_mutation_leaks_through, deep_copy_is_isolated,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>      float_0.1_plus_0.2_is_not_0.3, float_isclose_says_close</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: from copy import deepcopy; from math import isclose</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: alias a nested list via .copy(), mutate the inner list, observe</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"object_model_checklist"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> main</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Self-demo: normalize a sample batch and print a report. Exits 0."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: build a small SAMPLE_LOG list mixing bytes and str, blank lines,</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       a comment, and one malformed row</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: print format_report(normalize_batch(SAMPLE_LOG), style="text")</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: show average_ms and object_model_checklist() output too</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"main"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # The entry-point guard: this block runs only when the file is executed</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # directly (`uv run lesson1/src/log_normalizer.py`), not when imported.</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"Starter scaffolding — implement the functions above, then rerun."</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> SystemExit</span><span>(main())</span></span></code></pre><hr><h2 id=Run_&_Verify_with_uv>Run & Verify with <code>uv</code></h2><p>From <code>python-full-track/</code>:<pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=shellscript><span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run pytest lesson1/tests</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff check lesson1</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff format</span><span style=color:#79b8ff> --check</span><span style=color:#9ecbff> lesson1</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run lesson1/answer/log_normalizer.py</span></span></code></pre><h2 id=Complete_Reference_Implementation_(answer/)>Complete Reference Implementation (<code>answer/</code>)</h2><details><summary>View <code>lesson1/answer/log_normalizer.py</code> (try implementing <code>src/</code> first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 1 reference solution: Log-Line Normalizer.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Parses, normalizes, and formats raw mixed-encoding log entries using modern</span></span>
+<span class=giallo-l><span style=color:#9ecbff>string, f-string, and ``match``/``case`` idioms (Python 3.12+).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run the self-demo with::</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson1/answer/log_normalizer.py</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Iterable, Sequence</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> copy</span><span style=color:#f97583> import</span><span> deepcopy</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> decimal</span><span style=color:#f97583> import</span><span> Decimal, InvalidOperation</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> math</span><span style=color:#f97583> import</span><span> isclose</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> TextIO</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>Entry</span><span style=color:#f97583> =</span><span> tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>KNOWN_LEVELS</span><span style=color:#f97583> =</span><span style=color:#79b8ff> frozenset</span><span>({</span><span style=color:#9ecbff>"DEBUG"</span><span>,</span><span style=color:#9ecbff> "INFO"</span><span>,</span><span style=color:#9ecbff> "WARNING"</span><span>,</span><span style=color:#9ecbff> "ERROR"</span><span>,</span><span style=color:#9ecbff> "CRITICAL"</span><span>})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_level</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Canonicalize a log level token; return ``None`` if unrecognized.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Uses structural pattern matching: or-patterns list the canonical levels,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    and dedicated cases map common synonyms (``WARN``, ``FATAL``).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#f97583>    match</span><span> raw.strip().upper():</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "DEBUG"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "INFO"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "WARNING"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "ERROR"</span><span style=color:#f97583> |</span><span style=color:#9ecbff> "CRITICAL"</span><span style=color:#f97583> as</span><span> level:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span> level</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "WARN"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#9ecbff> "WARNING"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "FATAL"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#9ecbff> "CRITICAL"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span> _:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> decode_raw</span><span>(raw:</span><span style=color:#79b8ff> bytes</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Decode ``raw`` bytes as UTF-8, falling back to Latin-1.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Mixed-encoding logs are the norm, not the exception: UTF-8 for new lines,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    some legacy single-byte codec for old ones. Latin-1 maps every one of the</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    256 possible bytes, so the fallback can never raise. A UTF-8 BOM, when</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    present, is stripped with ``removeprefix``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> raw.decode(</span><span style=color:#9ecbff>"utf-8"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> UnicodeDecodeError</span><span>:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> raw.decode(</span><span style=color:#9ecbff>"latin-1"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> text.removeprefix(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\ufeff</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> parse_log_line</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -> Entry</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Parse one ``LEVEL | timestamp | message`` line into an ``Entry``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Returns ``None`` for blank lines, comments, unrecognized levels, and</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    malformed rows instead of raising — callers decide what to skip.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    stripped</span><span style=color:#f97583> =</span><span> line.strip()</span></span>
+<span class=giallo-l><span style=color:#f97583>    if not</span><span> stripped</span><span style=color:#f97583> or</span><span> stripped.startswith(</span><span style=color:#9ecbff>"#"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    parts</span><span style=color:#f97583> =</span><span> stripped.split(</span><span style=color:#9ecbff>"|"</span><span>,</span><span style=color:#ffab70> maxsplit</span><span style=color:#f97583>=</span><span style=color:#79b8ff>2</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> len</span><span>(parts)</span><span style=color:#f97583> !=</span><span style=color:#79b8ff> 3</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    raw_level, raw_timestamp, raw_message</span><span style=color:#f97583> =</span><span> parts</span></span>
+<span class=giallo-l><span>    level</span><span style=color:#f97583> =</span><span> normalize_level(raw_level)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span> level</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    timestamp</span><span style=color:#f97583> =</span><span> raw_timestamp.strip().replace(</span><span style=color:#9ecbff>"T"</span><span>,</span><span style=color:#9ecbff> " "</span><span>)</span></span>
+<span class=giallo-l><span>    message</span><span style=color:#f97583> =</span><span style=color:#9ecbff> " "</span><span>.join(raw_message.strip().split())</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> (level, timestamp, message)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_batch</span><span>(lines: Iterable[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>]) -> list[Entry]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Normalize a batch of raw lines (``str`` or ``bytes``), skipping junk.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Blank lines, comments, and malformed rows are silently dropped; every</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    bytes line is decoded defensively by :func:`decode_raw`.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    entries: list[Entry]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> raw</span><span style=color:#f97583> in</span><span> lines:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> decode_raw(raw)</span><span style=color:#f97583> if</span><span style=color:#79b8ff> isinstance</span><span>(raw,</span><span style=color:#79b8ff> bytes</span><span>)</span><span style=color:#f97583> else</span><span> raw</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(text))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            entries.append(parsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> entries</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> normalize_stream</span><span>(stream: TextIO) -> list[Entry]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Normalize lines lazily read from an open text stream.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    The ``while``/walrus pairing reads a line, tests it, and binds it in one</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    expression — the idiomatic replacement for ``while True`` + reassignment.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    entries: list[Entry]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    while</span><span> line</span><span style=color:#f97583> :=</span><span> stream.readline():</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(line))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            entries.append(parsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> entries</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_entry</span><span>(entry: Entry,</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Render one entry in the requested style via ``match``/``case``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Styles: ``text`` (fixed-width columns via format specs), ``pipe``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    (machine-friendly), ``debug`` (uses the ``f"{x=}"`` repr sugar).</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    level, timestamp, message</span><span style=color:#f97583> =</span><span> entry</span></span>
+<span class=giallo-l><span style=color:#f97583>    match</span><span> style:</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "text"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#f97583>:&lt;19</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> [</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#f97583>:&lt;8</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>] </span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "pipe"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>|</span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>|</span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span style=color:#9ecbff> "debug"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>level</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, </span><span style=color:#79b8ff>{</span><span>timestamp</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, </span><span style=color:#79b8ff>{</span><span>message</span><span style=color:#f97583>=</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>        case</span><span> _:</span></span>
+<span class=giallo-l><span>            msg</span><span style=color:#f97583> = f</span><span style=color:#9ecbff>"unknown format style: </span><span style=color:#79b8ff>{</span><span>style</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(msg)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> format_report</span><span>(entries: Sequence[Entry],</span><span style=color:#f97583> *</span><span>, style:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "text"</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Number and join formatted entries into a printable report."""</span></span>
+<span class=giallo-l><span>    rows</span><span style=color:#f97583> =</span><span> (format_entry(entry,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span>style)</span><span style=color:#f97583> for</span><span> entry</span><span style=color:#f97583> in</span><span> entries)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#9ecbff> "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>.join(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>number</span><span style=color:#f97583>:>3</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>. </span><span style=color:#79b8ff>{</span><span>row</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> number, row</span><span style=color:#f97583> in</span><span style=color:#79b8ff> enumerate</span><span>(rows,</span><span style=color:#ffab70> start</span><span style=color:#f97583>=</span><span style=color:#79b8ff>1</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> tag_sources</span><span>(</span></span>
+<span class=giallo-l><span>    lines: Sequence[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> bytes</span><span>], sources: Sequence[</span><span style=color:#79b8ff>str</span><span>]</span></span>
+<span class=giallo-l><span>) -> list[tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Pair each raw line with its source tag using ``zip(strict=True)``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``strict=True`` turns silent truncation (the classic zip bug when one</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    sequence is longer) into a loud ``ValueError``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    tagged: list[tuple[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#79b8ff> str</span><span>]]</span><span style=color:#f97583> =</span><span> []</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> raw, source</span><span style=color:#f97583> in</span><span style=color:#79b8ff> zip</span><span>(lines, sources,</span><span style=color:#ffab70> strict</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>):</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span> decode_raw(raw)</span><span style=color:#f97583> if</span><span style=color:#79b8ff> isinstance</span><span>(raw,</span><span style=color:#79b8ff> bytes</span><span>)</span><span style=color:#f97583> else</span><span> raw</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span> (parsed</span><span style=color:#f97583> :=</span><span> parse_log_line(text))</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            tagged.append((source,</span><span style=color:#f97583> *</span><span>parsed))</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> tagged</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> average_ms</span><span>(samples: Sequence[</span><span style=color:#79b8ff>float</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]) -> Decimal:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Average duration samples exactly using ``Decimal``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Accepts strings (``"12.5"``) and floats. Floats are converted through</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``str()`` so ``0.1`` becomes exactly ``Decimal("0.1")`` rather than the</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    binary approximation ``Decimal(0.1)`` would produce.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#f97583>    if not</span><span> samples:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> Decimal(</span><span style=color:#9ecbff>"0.000"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    total</span><span style=color:#f97583> =</span><span> Decimal(</span><span style=color:#9ecbff>"0"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> sample</span><span style=color:#f97583> in</span><span> samples:</span></span>
+<span class=giallo-l><span style=color:#f97583>        try</span><span>:</span></span>
+<span class=giallo-l><span>            total</span><span style=color:#f97583> +=</span><span> Decimal(</span><span style=color:#79b8ff>str</span><span>(sample))</span></span>
+<span class=giallo-l><span style=color:#f97583>        except</span><span> InvalidOperation</span><span style=color:#f97583> as</span><span> exc:</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> ValueError</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"not a duration sample: </span><span style=color:#79b8ff>{</span><span>sample</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span><span style=color:#f97583> from</span><span> exc</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> (total</span><span style=color:#f97583> /</span><span style=color:#79b8ff> len</span><span>(samples)).quantize(Decimal(</span><span style=color:#9ecbff>"0.001"</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> object_model_checklist</span><span>() -> dict[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> bool</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Empirically verify the object-model facts from the handout."""</span></span>
+<span class=giallo-l><span>    grid</span><span style=color:#f97583> =</span><span> [[</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>], [</span><span style=color:#79b8ff>3</span><span>,</span><span style=color:#79b8ff> 4</span><span>]]</span></span>
+<span class=giallo-l><span>    shallow</span><span style=color:#f97583> =</span><span> grid.copy()</span></span>
+<span class=giallo-l><span>    deep</span><span style=color:#f97583> =</span><span> deepcopy(grid)</span></span>
+<span class=giallo-l><span>    shallow[</span><span style=color:#79b8ff>0</span><span>].append(</span><span style=color:#79b8ff>99</span><span>)</span><span style=color:#6a737d>  # mutates the shared inner list!</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    first</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>]</span></span>
+<span class=giallo-l><span>    second</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>1</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> {</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "eq_true_but_is_false"</span><span>: first</span><span style=color:#f97583> ==</span><span> second</span><span style=color:#f97583> and</span><span> first</span><span style=color:#f97583> is not</span><span> second,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_copy_aliases_inner_lists"</span><span>: shallow[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> is</span><span> grid[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_mutation_leaks_through"</span><span>:</span><span style=color:#79b8ff> 99</span><span style=color:#f97583> in</span><span> grid[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "deep_copy_is_isolated"</span><span>:</span><span style=color:#79b8ff> 99</span><span style=color:#f97583> not in</span><span> deep[</span><span style=color:#79b8ff>0</span><span>],</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_0.1_plus_0.2_is_not_0.3"</span><span>: (</span><span style=color:#79b8ff>0.1</span><span style=color:#f97583> +</span><span style=color:#79b8ff> 0.2</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 0.3</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_isclose_says_close"</span><span>: isclose(</span><span style=color:#79b8ff>0.1</span><span style=color:#f97583> +</span><span style=color:#79b8ff> 0.2</span><span>,</span><span style=color:#79b8ff> 0.3</span><span>),</span></span>
+<span class=giallo-l><span>    }</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>SAMPLE_LOG</span><span>: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"INFO | 2024-01-15T09:30:00 | user login ok"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    "warn|2024-01-15T09:31:12|  disk usage   at 87.5%  "</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"# comment lines are skipped"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>""</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"FATAL|2024-01-15T09:32:00|DB connection</span><span style=color:#79b8ff>\t</span><span style=color:#9ecbff>lost"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>    b</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\xff</span><span style=color:#9ecbff> corrupt level|2024-01-15T09:33:00|never parsed"</span><span>,</span></span>
+<span class=giallo-l><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> main</span><span>() -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Self-demo: normalize a sample batch and print a report. Exits 0."""</span></span>
+<span class=giallo-l><span>    entries</span><span style=color:#f97583> =</span><span> normalize_batch(</span><span style=color:#79b8ff>SAMPLE_LOG</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"Normalized entries (text style):"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(format_report(entries,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"text"</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>Debug style (f-string repr sugar):"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>" "</span><span>, format_entry(entries[</span><span style=color:#79b8ff>0</span><span>],</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"debug"</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    durations: list[</span><span style=color:#79b8ff>str</span><span style=color:#f97583> |</span><span style=color:#79b8ff> float</span><span>]</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"12.5"</span><span>,</span><span style=color:#9ecbff> "3.75"</span><span>,</span><span style=color:#79b8ff> 1.0</span><span>]</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>average_ms(</span><span style=color:#79b8ff>{</span><span>durations</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>) = </span><span style=color:#79b8ff>{</span><span>average_ms(durations)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>Object-model checklist:"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    for</span><span> name, outcome</span><span style=color:#f97583> in</span><span> object_model_checklist().items():</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>  {</span><span>name</span><span style=color:#f97583>:&lt;34</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> -> </span><span style=color:#79b8ff>{</span><span>outcome</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span>        tag_sources([</span><span style=color:#9ecbff>"INFO|2024-01-15T09:30:00|hi"</span><span>], [</span><span style=color:#9ecbff>"a.log"</span><span>,</span><span style=color:#9ecbff> "b.log"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    except</span><span style=color:#79b8ff> ValueError</span><span style=color:#f97583> as</span><span> exc:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>zip(strict=True) caught a length mismatch: </span><span style=color:#79b8ff>{</span><span>exc</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> SystemExit</span><span>(main())</span></span></code></pre></details><h2 id=Test_Suite_(tests/)>Test Suite (<code>tests/</code>)</h2><details><summary>View <code>lesson1/tests/test_log_normalizer.py</code></summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Tests for the Lesson 1 reference solution (Log-Line Normalizer).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run from the repo root:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run pytest lesson1/tests</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> io</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> decimal</span><span style=color:#f97583> import</span><span> Decimal</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> pytest</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> lesson1.answer.log_normalizer</span><span style=color:#f97583> import</span><span> (</span></span>
+<span class=giallo-l><span>    Entry,</span></span>
+<span class=giallo-l><span>    average_ms,</span></span>
+<span class=giallo-l><span>    decode_raw,</span></span>
+<span class=giallo-l><span>    format_entry,</span></span>
+<span class=giallo-l><span>    format_report,</span></span>
+<span class=giallo-l><span>    normalize_batch,</span></span>
+<span class=giallo-l><span>    normalize_level,</span></span>
+<span class=giallo-l><span>    normalize_stream,</span></span>
+<span class=giallo-l><span>    object_model_checklist,</span></span>
+<span class=giallo-l><span>    parse_log_line,</span></span>
+<span class=giallo-l><span>    tag_sources,</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># normalize_level</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.mark.parametrize</span><span>(</span></span>
+<span class=giallo-l><span>    (</span><span style=color:#9ecbff>"raw"</span><span>,</span><span style=color:#9ecbff> "expected"</span><span>),</span></span>
+<span class=giallo-l><span>    [</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"DEBUG"</span><span>,</span><span style=color:#9ecbff> "DEBUG"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"info"</span><span>,</span><span style=color:#9ecbff> "INFO"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"  Warning  "</span><span>,</span><span style=color:#9ecbff> "WARNING"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"ERROR"</span><span>,</span><span style=color:#9ecbff> "ERROR"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"CRITICAL"</span><span>,</span><span style=color:#9ecbff> "CRITICAL"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"WARN"</span><span>,</span><span style=color:#9ecbff> "WARNING"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"fatal"</span><span>,</span><span style=color:#9ecbff> "CRITICAL"</span><span>),</span></span>
+<span class=giallo-l><span>    ],</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_level_known_tokens</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>, expected:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_level(raw)</span><span style=color:#f97583> ==</span><span> expected</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.mark.parametrize</span><span>(</span><span style=color:#9ecbff>"raw"</span><span>, [</span><span style=color:#9ecbff>""</span><span>,</span><span style=color:#9ecbff> "   "</span><span>,</span><span style=color:#9ecbff> "VERBOSE"</span><span>,</span><span style=color:#9ecbff> "Trace"</span><span>,</span><span style=color:#9ecbff> "WARNING!"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_level_unknown_tokens</span><span>(raw:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_level(raw)</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># decode_raw</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_decode_raw_utf8</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> decode_raw(</span><span style=color:#9ecbff>"café ☕"</span><span>.encode())</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "café ☕"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_decode_raw_strips_bom</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> decode_raw(</span><span style=color:#f97583>b</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\xef\xbb\xbf</span><span style=color:#9ecbff>INFO|t|m"</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "INFO|t|m"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_decode_raw_latin1_fallback_never_raises</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # 0xFF is invalid UTF-8 but a valid Latin-1 byte (ÿ).</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> decode_raw(</span><span style=color:#f97583>b</span><span style=color:#9ecbff>"level</span><span style=color:#79b8ff>\xff</span><span style=color:#9ecbff>"</span><span>)</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "levelÿ"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># parse_log_line</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_parse_log_line_happy_path</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> parse_log_line(</span><span style=color:#9ecbff>"INFO | 2024-01-15T09:30:00 | user login ok"</span><span>)</span><span style=color:#f97583> ==</span><span> (</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "INFO"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "2024-01-15 09:30:00"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "user login ok"</span><span>,</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_parse_log_line_collapses_whitespace_runs</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    entry</span><span style=color:#f97583> =</span><span> parse_log_line(</span><span style=color:#9ecbff>"WARN|2024-01-15T09:31:12|  disk   usage</span><span style=color:#79b8ff>\t</span><span style=color:#9ecbff>at 87.5%  "</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "WARNING"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry[</span><span style=color:#79b8ff>1</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "2024-01-15 09:31:12"</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry[</span><span style=color:#79b8ff>2</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "disk usage at 87.5%"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_parse_log_line_keeps_pipes_inside_message</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    entry</span><span style=color:#f97583> =</span><span> parse_log_line(</span><span style=color:#9ecbff>"INFO|2024-01-15T09:30:00|key=val|extra"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> entry[</span><span style=color:#79b8ff>2</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "key=val|extra"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.mark.parametrize</span><span>(</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    "line"</span><span>,</span></span>
+<span class=giallo-l><span>    [</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        ""</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "     "</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "# a comment"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "##double hash"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "INFO | only-two-fields"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "TOTALLY-BOGUS|2024-01-15T09:30:00|msg"</span><span>,</span></span>
+<span class=giallo-l><span>    ],</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_parse_log_line_rejects_junk</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> parse_log_line(line)</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># normalize_batch / normalize_stream</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_batch_mixed_encodings_and_junk</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    lines: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"INFO | 2024-01-15T09:30:00 | user login ok"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "warn|2024-01-15T09:31:12|disk 87.5%"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"# comment"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>""</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"FATAL|2024-01-15T09:32:00|DB connection</span><span style=color:#79b8ff>\t</span><span style=color:#9ecbff>lost"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_batch(lines)</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"INFO"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:30:00"</span><span>,</span><span style=color:#9ecbff> "user login ok"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"WARNING"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:31:12"</span><span>,</span><span style=color:#9ecbff> "disk 87.5%"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"CRITICAL"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:32:00"</span><span>,</span><span style=color:#9ecbff> "DB connection lost"</span><span>),</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_batch_skips_undecodable_level_but_never_crashes</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    lines: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\xff</span><span style=color:#9ecbff>|2024-01-15T09:33:00|bad level"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"INFO|2024-01-15T09:34:00|fine"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_batch(lines)</span><span style=color:#f97583> ==</span><span> [(</span><span style=color:#9ecbff>"INFO"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:34:00"</span><span>,</span><span style=color:#9ecbff> "fine"</span><span>)]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_batch_preserves_order</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    lines</span><span style=color:#f97583> =</span><span> [</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"INFO|2024-01-15T09:30:0</span><span style=color:#79b8ff>{</span><span>i</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>|msg </span><span style=color:#79b8ff>{</span><span>i</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(</span><span style=color:#79b8ff>5</span><span>)]</span></span>
+<span class=giallo-l><span>    entries</span><span style=color:#f97583> =</span><span> normalize_batch(lines)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> [entry[</span><span style=color:#79b8ff>2</span><span>]</span><span style=color:#f97583> for</span><span> entry</span><span style=color:#f97583> in</span><span> entries]</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"msg </span><span style=color:#79b8ff>{</span><span>i</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span style=color:#f97583> for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(</span><span style=color:#79b8ff>5</span><span>)]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_stream_reads_lines_with_walrus_loop</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    stream</span><span style=color:#f97583> =</span><span> io.StringIO(</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "INFO|2024-01-15T09:30:00|first</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "# skip me</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "ERROR|2024-01-15T09:35:00|second</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_stream(stream)</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"INFO"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:30:00"</span><span>,</span><span style=color:#9ecbff> "first"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"ERROR"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:35:00"</span><span>,</span><span style=color:#9ecbff> "second"</span><span>),</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_normalize_stream_empty_input</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> normalize_stream(io.StringIO(</span><span style=color:#9ecbff>""</span><span>))</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># format_entry / format_report</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>ENTRY</span><span>: Entry</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"INFO"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:30:00"</span><span>,</span><span style=color:#9ecbff> "user login ok"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_entry_text_style_fixed_width</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_entry(</span><span style=color:#79b8ff>ENTRY</span><span>,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"text"</span><span>)</span><span style=color:#f97583> ==</span><span> (</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "2024-01-15 09:30:00 [INFO    ] user login ok"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_entry_pipe_style</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_entry(</span><span style=color:#79b8ff>ENTRY</span><span>,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"pipe"</span><span>)</span><span style=color:#f97583> ==</span><span> (</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "INFO|2024-01-15 09:30:00|user login ok"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_entry_debug_style_uses_repr_sugar</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    rendered</span><span style=color:#f97583> =</span><span> format_entry(</span><span style=color:#79b8ff>ENTRY</span><span>,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"debug"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#9ecbff> "level='INFO'"</span><span style=color:#f97583> in</span><span> rendered</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#9ecbff> "timestamp='2024-01-15 09:30:00'"</span><span style=color:#f97583> in</span><span> rendered</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span style=color:#9ecbff> "message='user login ok'"</span><span style=color:#f97583> in</span><span> rendered</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_entry_unknown_style_raises</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"unknown format style"</span><span>):</span></span>
+<span class=giallo-l><span>        format_entry(</span><span style=color:#79b8ff>ENTRY</span><span>,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"xml"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_entry_long_level_is_not_truncated</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    entry: Entry</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"CRITICAL"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:30:00"</span><span>,</span><span style=color:#9ecbff> "x"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> format_entry(entry,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"text"</span><span>)</span><span style=color:#f97583> ==</span><span> (</span><span style=color:#9ecbff>"2024-01-15 09:30:00 [CRITICAL] x"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_format_report_numbers_lines_from_one</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    entries</span><span style=color:#f97583> =</span><span> [</span><span style=color:#79b8ff>ENTRY</span><span>, (</span><span style=color:#9ecbff>"ERROR"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:35:00"</span><span>,</span><span style=color:#9ecbff> "boom"</span><span>)]</span></span>
+<span class=giallo-l><span>    report</span><span style=color:#f97583> =</span><span> format_report(entries,</span><span style=color:#ffab70> style</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"pipe"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> report.splitlines()</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "  1. INFO|2024-01-15 09:30:00|user login ok"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "  2. ERROR|2024-01-15 09:35:00|boom"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># tag_sources (zip strict=True)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_tag_sources_pairs_lines_with_tags</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    lines: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"INFO|2024-01-15T09:30:00|hello"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "ERROR|2024-01-15T09:35:00|bye"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> tag_sources(lines, [</span><span style=color:#9ecbff>"a.log"</span><span>,</span><span style=color:#9ecbff> "b.log"</span><span>])</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"a.log"</span><span>,</span><span style=color:#9ecbff> "INFO"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:30:00"</span><span>,</span><span style=color:#9ecbff> "hello"</span><span>),</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"b.log"</span><span>,</span><span style=color:#9ecbff> "ERROR"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:35:00"</span><span>,</span><span style=color:#9ecbff> "bye"</span><span>),</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_tag_sources_strict_zip_rejects_length_mismatch</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>):</span><span style=color:#6a737d>  # zip(strict=True), not silent truncation</span></span>
+<span class=giallo-l><span>        tag_sources([</span><span style=color:#9ecbff>"INFO|2024-01-15T09:30:00|hi"</span><span>], [</span><span style=color:#9ecbff>"a.log"</span><span>,</span><span style=color:#9ecbff> "b.log"</span><span>])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_tag_sources_skips_unparseable_but_consumes_tag</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    lines: list[</span><span style=color:#79b8ff>bytes</span><span style=color:#f97583> |</span><span style=color:#79b8ff> str</span><span>]</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"# comment"</span><span>,</span></span>
+<span class=giallo-l><span style=color:#f97583>        b</span><span style=color:#9ecbff>"WARN|2024-01-15T09:31:12|real"</span><span>,</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> tag_sources(lines, [</span><span style=color:#9ecbff>"skip.log"</span><span>,</span><span style=color:#9ecbff> "keep.log"</span><span>])</span><span style=color:#f97583> ==</span><span> [</span></span>
+<span class=giallo-l><span>        (</span><span style=color:#9ecbff>"keep.log"</span><span>,</span><span style=color:#9ecbff> "WARNING"</span><span>,</span><span style=color:#9ecbff> "2024-01-15 09:31:12"</span><span>,</span><span style=color:#9ecbff> "real"</span><span>),</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># average_ms (Decimal precision)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_average_ms_empty_is_zero</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> average_ms([])</span><span style=color:#f97583> ==</span><span> Decimal(</span><span style=color:#9ecbff>"0.000"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_average_ms_exact_decimal_arithmetic</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # In float world, mean([0.1, 0.2]) != 0.15; with Decimal it is exact.</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> average_ms([</span><span style=color:#9ecbff>"0.1"</span><span>,</span><span style=color:#9ecbff> "0.2"</span><span>])</span><span style=color:#f97583> ==</span><span> Decimal(</span><span style=color:#9ecbff>"0.150"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_average_ms_accepts_floats_and_strings</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> average_ms([</span><span style=color:#9ecbff>"12.5"</span><span>,</span><span style=color:#9ecbff> "3.75"</span><span>,</span><span style=color:#79b8ff> 1.0</span><span>])</span><span style=color:#f97583> ==</span><span> Decimal(</span><span style=color:#9ecbff>"5.750"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_average_ms_float_via_str_stays_exact</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> average_ms([</span><span style=color:#79b8ff>0.1</span><span>,</span><span style=color:#79b8ff> 0.2</span><span>])</span><span style=color:#f97583> ==</span><span> Decimal(</span><span style=color:#9ecbff>"0.150"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_average_ms_rejects_invalid_samples</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"not a duration sample"</span><span>):</span></span>
+<span class=giallo-l><span>        average_ms([</span><span style=color:#9ecbff>"12.5"</span><span>,</span><span style=color:#9ecbff> "soon"</span><span>])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># object_model_checklist</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_object_model_checklist_matches_handout_facts</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> object_model_checklist()</span><span style=color:#f97583> ==</span><span> {</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "eq_true_but_is_false"</span><span>:</span><span style=color:#79b8ff> True</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_copy_aliases_inner_lists"</span><span>:</span><span style=color:#79b8ff> True</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "shallow_mutation_leaks_through"</span><span>:</span><span style=color:#79b8ff> True</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "deep_copy_is_isolated"</span><span>:</span><span style=color:#79b8ff> True</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_0.1_plus_0.2_is_not_0.3"</span><span>:</span><span style=color:#79b8ff> False</span><span>,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "float_isclose_says_close"</span><span>:</span><span style=color:#79b8ff> True</span><span>,</span></span>
+<span class=giallo-l><span>    }</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> test_object_model_checklist_is_pure</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>    # Calling it repeatedly must give identical answers (no leaked state).</span></span>
+<span class=giallo-l><span>    first</span><span style=color:#f97583> =</span><span> object_model_checklist()</span></span>
+<span class=giallo-l><span>    second</span><span style=color:#f97583> =</span><span> object_model_checklist()</span></span>
+<span class=giallo-l><span style=color:#f97583>    assert</span><span> first</span><span style=color:#f97583> ==</span><span> second</span></span></code></pre></details></article><div class="mt-10 pt-6 border-t surface-border flex items-center justify-between text-xs text-muted" id=auto-complete-sentinel><span id=sentinel-status-msg>Reached end of section — progress recorded automatically.</span></div><nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3"><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1" href=https://nemokaul.github.io/py/lesson-01/handout><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">← Previous</span> <span class="text-sm font-semibold truncate" id=prev-link-title>Previous Section</span> </a><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1 sm:text-right" href=https://nemokaul.github.io/py/lesson-02/outline><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Next →</span> <span class="text-sm font-semibold truncate" id=next-link-title>Next Section</span></a></nav></div></main><aside class="hidden xl:block w-60 shrink-0" id=desktop-toc><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 text-xs"><div class="font-bold uppercase tracking-wider text-muted mb-3">On this page</div><nav class=space-y-1.5 id=desktop-toc-list></nav></div></aside></div><div aria-label="Search course" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6 pt-12 sm:pt-20" aria-modal=true id=search-modal role=dialog><div class="w-full max-w-2xl rounded-xl border surface-border surface-bg shadow-2xl overflow-hidden flex flex-col max-h-[82dvh]"><div class="flex items-center gap-2 px-4 py-3 border-b surface-border"><svg class="w-4 h-4 text-muted shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><input class="w-full bg-transparent text-sm outline-none" placeholder="Search lessons, topics, or concepts..." autocomplete=off id=search-input type=search><button class="px-2 py-1 text-xs rounded border surface-border text-muted cursor-pointer" data-close-modal type=button>Esc</button></div><div class="overflow-y-auto divide-y surface-border p-2 text-sm" id=search-results></div></div></div><div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" aria-labelledby=backup-modal-title aria-modal=true id=backup-modal role=dialog><div class="w-full max-w-md rounded-xl border surface-border surface-bg shadow-2xl p-5 sm:p-6"><div class="flex items-center justify-between pb-3 border-b surface-border mb-4"><h3 class="font-bold text-sm" id=backup-modal-title>Course Progress Backup & Reset</h3><button class="text-muted text-xl leading-none px-2 py-1 cursor-pointer" data-close-modal type=button>×</button></div><p class="text-xs text-muted mb-4 leading-relaxed">Progress is saved automatically as you read each page to completion. Export a JSON backup to sync across devices, or reset if you want a fresh start.<div class=space-y-2.5><button class="w-full px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors" id=btn-export-progress type=button>Export Progress (JSON)</button><label class="w-full flex items-center justify-center px-4 py-2.5 rounded-lg border surface-border surface-secondary hover:opacity-90 text-xs font-semibold cursor-pointer transition-colors"><span>Import Progress Backup</span> <input accept=.json class=hidden id=import-progress-input type=file></label><button class="w-full px-4 py-2 rounded-lg border border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs font-semibold cursor-pointer transition-colors" id=btn-reset-progress type=button>Reset All Progress</button></div></div></div><div class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-auto z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300" id=completion-toast><div class="px-4 py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-600 text-white text-xs font-semibold shadow-lg flex items-center justify-center gap-2"><span>✓</span><span id=completion-toast-text>Page completed</span></div></div>

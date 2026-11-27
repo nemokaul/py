@@ -1,0 +1,1141 @@
+<!doctype html><html class=scroll-smooth data-theme=light lang=en><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Lesson 5: Modern OOP, Dunder Methods & Context Managers — Project — Python Full Track</title><meta content="Interactive 14-lesson Python 3.12+ companion site for AI Engineering, Backend & Interviews — with automatic reading progress." name=description><link href=https://nemokaul.github.io/py/favicons/favicon-16x16.png rel=icon type=image/png><meta content=https://nemokaul.github.io/py/ name=base-url><script>window.BASE_URL="https://nemokaul.github.io/py",function(){try{var n=localStorage.getItem("python_full_track_state_v1"),e=n?JSON.parse(n).preferences||{}:{},t=e.theme||localStorage.getItem("pft_theme")||"light";["light","sepia","dark","black"].includes(t)||(t="light"),document.documentElement.setAttribute("data-theme",t),document.documentElement.classList.toggle("dark",t==="dark"||t==="black"),e.fontFamily&&document.documentElement.setAttribute("data-reader-font",e.fontFamily),e.width&&document.documentElement.setAttribute("data-reader-width",e.width),e.fontSize&&document.documentElement.style.setProperty("--reader-font-size",e.fontSize+"px")}catch{}}()</script><link href=https://nemokaul.github.io/py/styles/main.css rel=stylesheet><link href="https://nemokaul.github.io/py/css/course.css?v=1" rel=stylesheet><script src="https://nemokaul.github.io/py/js/course-data.js?v=1"></script><script src="https://nemokaul.github.io/py/js/course-reader.js?v=1" defer></script><body class="min-h-[100dvh] flex flex-col antialiased surface-bg"><div data-page-title="Lesson 5: Modern OOP, Dunder Methods & Context Managers — Project" class=hidden data-doc-type=project data-lesson-number=5 data-lesson-slug=lesson-05 data-next-url=/lesson-06/outline/ data-page-id=lesson-05-project data-prev-url=/lesson-05/handout/ id=page-meta></div><header class="sticky top-0 z-30 border-b surface-border surface-bg/95 backdrop-blur-md"><div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-13 flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><button aria-label="Open course navigation" class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer shrink-0" id=btn-mobile-drawer type=button><svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><a class="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm shrink-0 hover:opacity-80" href=https://nemokaul.github.io/py> <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-600 text-white text-[11px] font-mono">Py</span> <span class="hidden sm:inline">Course</span> </a><span class="text-muted text-xs">/</span><span class="text-xs sm:text-sm font-semibold truncate">Lesson 5</span><span class="text-muted text-xs hidden sm:inline">/</span><span class="text-xs text-muted hidden sm:inline shrink-0">Project</span></div><div class="flex items-center gap-1.5 sm:gap-2 shrink-0"><div class="flex items-center gap-1.5 px-2 py-1 rounded-full border surface-border surface-secondary text-[11px] font-mono"><span class="font-semibold text-emerald-600 dark:text-emerald-400" id=top-progress-pct>0%</span><div class="hidden sm:block w-12 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full bg-emerald-500 transition-all duration-300" id=top-progress-bar style=width:0%></div></div></div><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Search (Ctrl+K)" id=btn-open-search type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><div class=relative><button class="px-2 py-1.5 rounded-lg text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Reading Preferences" id=btn-prefs-toggle type=button>Aa</button><div class="hidden absolute right-0 mt-2 w-64 rounded-xl border surface-border surface-bg shadow-xl p-4 space-y-3 z-40 text-xs" id=prefs-popover><div><div class="font-semibold mb-1.5">Theme</div><div class="grid grid-cols-4 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=light type=button>Light</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=sepia type=button>Sepia</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=dark type=button>Dark</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-theme=black type=button>OLED</button></div></div><div><div class="font-semibold mb-1.5">Font</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=sans type=button>Sans</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=serif type=button>Serif</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-font=mono type=button>Mono</button></div></div><div class="flex items-center justify-between"><span class=font-semibold>Text Size</span><div class="flex items-center gap-1.5"><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-dec type=button>-</button><span class="w-8 text-center font-mono" id=font-size-label>17</span><button class="w-7 h-7 rounded border surface-border cursor-pointer font-bold" id=btn-font-inc type=button>+</button></div></div><div><div class="font-semibold mb-1.5">Width</div><div class="grid grid-cols-3 gap-1"><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=narrow type=button>Narrow</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=normal type=button>Normal</button><button class="px-2 py-1.5 rounded border surface-border cursor-pointer" data-set-width=wide type=button>Wide</button></div></div></div></div><button class="hidden lg:inline-flex p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Focus Mode (Shift+F)" id=btn-focus-mode type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0-5 5M4 16v4m0 0h4m-4 0 5-5m11 5-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button><button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Backup & Reset Progress" id=btn-open-backup type=button><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4-4 4m0 0-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button></div></div></header><div class="fixed inset-0 z-40 bg-black/50 hidden lg:hidden" id=mobile-drawer-backdrop></div><aside class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] surface-bg border-r surface-border transform -translate-x-full transition-transform duration-200 flex flex-col lg:hidden" id=mobile-drawer><div class="h-13 px-4 border-b surface-border flex items-center justify-between"><span class="font-bold text-sm">Course Navigation</span><button class="p-2 text-xl leading-none text-muted cursor-pointer" id=btn-close-drawer type=button>×</button></div><div class="flex-1 overflow-y-auto p-3 space-y-2 text-sm" id=mobile-sidebar-nav></div></aside><div class="flex-1 max-w-[1600px] w-full mx-auto flex"><aside class="hidden lg:block w-72 shrink-0 border-r surface-border" id=desktop-sidebar><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 space-y-2 text-sm" id=desktop-sidebar-nav></div></aside><main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-10"><div class=mx-auto style=max-width:var(--reader-max-width)><div class="mb-6 pb-5 border-b surface-border space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-semibold">Lesson 5</span><span class=text-muted>~30 min read</span></div><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border surface-border text-xs font-medium" id=page-status-pill><span class=status-dot data-status=in_progress></span> <span id=page-status-text>Reading — auto-completes at end</span></span></div><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Lesson 5: Modern OOP, Dunder Methods & Context Managers — Project</h1><div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border surface-border surface-secondary text-xs sm:text-sm font-semibold"><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-05/outline><span class=status-dot data-page-dot=lesson-05-outline></span> <span>Outline</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors text-muted hover:opacity-80" href=https://nemokaul.github.io/py/lesson-05/handout><span class=status-dot data-page-dot=lesson-05-handout></span> <span>Handout</span> </a><a class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg transition-colors surface-bg shadow-xs" href=https://nemokaul.github.io/py/lesson-05/project><span class=status-dot data-page-dot=lesson-05-project></span> <span>Project</span></a></div><details class="xl:hidden rounded-xl border surface-border surface-secondary px-3.5 py-2.5 text-xs" id=mobile-toc-details><summary class="font-semibold cursor-pointer">On this page</summary><nav class="mt-2 space-y-1.5 pl-1" id=mobile-toc-list></nav></details></div><article class=course-prose id=reader-article><h2 id=Project:_a_pluggable_storage_layer_+_Timer_context_manager_+_Pythonic_sliceable_Dataset>Project: a pluggable storage layer + <code>Timer</code> context manager + Pythonic sliceable <code>Dataset</code></h2><h3 id=What_you_will_learn>What you will learn</h3><p>Through this project, you will experience first-hand the application of <strong><code>typing.Protocol</code> structural typing (with <code>@runtime_checkable</code>), <code>abc</code>-vs-<code>Protocol</code> design judgment, the dunder data model (<code>__repr__</code>, <code>__str__</code>, <code>__eq__</code>, <code>__lt__</code>, <code>__len__</code>, <code>__getitem__</code>, <code>__contains__</code>, <code>__call__</code>), class-based context managers (<code>__enter__</code>/<code>__exit__</code>) and <code>@contextlib.contextmanager</code>, <code>@classmethod</code> alternative constructors, <code>@staticmethod</code>, <code>@property</code>, inheritance with <code>super()</code> vs. composition, <code>Enum</code>/<code>StrEnum</code>, and <code>__slots__</code></strong> in real-life AI plumbing: every data loader and LLM evaluation harness you will ever touch is built exactly like this — pluggable storage backends behind a small protocol, <code>with</code>-managed timing/resources, and containers that behave like native Python collections.<h3 id=Environment_preparation>Environment preparation</h3><ul><li>Operating environment: Python 3.12+ managed by <code>uv</code> (already set up in this repo's <code>pyproject.toml</code>).<li>All commands run from the <strong>repo root</strong> (<code>python-full-track/</code>):<ul><li>Format/lint check: <code>uv run ruff check lesson5</code><li>Format check: <code>uv run ruff format --check lesson5</code><li>Run acceptance tests: <code>uv run pytest lesson5/tests</code><li>Run the reference demo: <code>uv run lesson5/answer/dataset_storage.py</code><li>Run <em>your</em> module as you go: <code>uv run lesson5/src/dataset_storage.py</code></ul><li>Required API Key/Account: none — 100% standard library.<li>Dependencies: none beyond the standard library.</ul><h3 id=Background_introduction>Background introduction</h3><p>Your evaluation harness (the same one whose config you built in Lesson 4) reads prompt datasets from <em>somewhere</em>: an in-memory list during tests, a JSONL file in production, maybe a database next month. Hard-coding the source into the container makes every new backend a fork of <code>Dataset</code> itself. Instead, you will define a tiny <strong><code>StorageReader</code> protocol</strong> — the plug-in seam — and let backends qualify structurally, no inheritance required. Around it you'll build a <code>Timer</code> context manager for phase timing and a <code>Dataset</code> container that behaves like a native Python collection: sliceable, iterable, comparable, printable. This is the exact architecture Lesson 14's capstone reuses for its pluggable model-provider abstraction.<h3 id=Task_breakdown>Task breakdown</h3><p>Work in <code>lesson5/src/dataset_storage.py</code> (scaffolding with <code># TODO</code>s is already there). Keep the <strong>reference implementation</strong> in <code>lesson5/answer/</code> closed until you have your own version passing the tests.<h4 id=Task_1:_StorageKind_enum_and_the_StorageReader_protocol>Task 1: <code>StorageKind</code> enum and the <code>StorageReader</code> protocol</h4><p><strong>Goal:</strong> declare the closed vocabulary of backends and the plug-in seam.<p><strong>Tips:</strong><ul><li><code>class StorageKind(StrEnum):</code> with members <code>MEMORY = "memory"</code> and <code>JSONL_FILE = "jsonl_file"</code> — StrEnum members <em>are</em> strings, so they serialize/compare naturally.<li><code>@runtime_checkable class StorageReader(Protocol):</code> with an attribute <code>kind: StorageKind</code> and a method <code>read_all(self) -> list[str]</code>.<li>Nothing inherits from <code>StorageReader</code> — conformance is structural. Write a tiny <code>class NotAReader:</code> with no methods and check <code>isinstance(NotAReader(), StorageReader)</code> is <code>False</code> to feel the runtime shape-check.</ul><h4 id=Task_2:_Two_drop-in_reader_implementations>Task 2: Two drop-in reader implementations</h4><p><strong>Goal:</strong> implement <code>MemoryStorageReader</code> and <code>JsonlFileStorageReader</code> that satisfy the protocol <strong>without inheriting from it</strong>.<p><strong>Tips:</strong><ul><li><code>MemoryStorageReader(records)</code> snapshots its input into an internal tuple; <code>read_all()</code> returns a fresh <code>list</code> each call (defensive copy — callers may mutate the result).<li><code>JsonlFileStorageReader(path)</code> stores a <code>Path</code>; <code>read_all()</code> opens the file with <code>encoding="utf-8"</code>, skips blank lines, and returns the raw line strings. Use <code>Path</code> from <code>pathlib</code>, never string concatenation.<li>Give each class <code>__slots__</code> and a class-level <code>kind</code> attribute (one of the enum members) — the protocol's <code>kind</code> attribute then checks out.</ul><h4 id=Task_3:_Timer_class-based_context_manager_+_timed_generator_twin>Task 3: <code>Timer</code> class-based context manager + <code>timed</code> generator twin</h4><p><strong>Goal:</strong> measure code phases with <code>with</code>, using both CM styles.<p><strong>Tips:</strong><ul><li><code>Timer.__enter__</code> records <code>time.perf_counter()</code> and returns <code>self</code>; it must return <em>something</em> — that's what binds to <code>as</code>.<li><code>Timer.__exit__(self, exc_type, exc_value, tb)</code> computes the elapsed time, records it in a class-level history dict keyed by label, and returns <code>None</code> — returning <code>None</code> means "never suppress", which is what you want for a timer.<li><code>Timer.elapsed</code> is a <code>@property</code>; reading it before entering raises <code>RuntimeError</code> with a clear message (never return a silent 0.0).<li><code>Timer.record(label, elapsed)</code> / <code>Timer.history_for(label)</code> are classmethods managing shared history; <code>timed(label)</code> is the <code>@contextlib.contextmanager</code> twin: <code>try:</code> / <code>yield timer</code> / <code>finally:</code> finish, so cleanup runs even when the block raises.</ul><h4 id=Task_4:_The_Dataset_container_—_dunders_everywhere>Task 4: The <code>Dataset</code> container — dunders everywhere</h4><p><strong>Goal:</strong> a <code>__slots__</code>-based, immutable-snapshot container that behaves like a native Python collection.<p><strong>Tips:</strong><ul><li><code>__init__(records)</code> normalizes each record with a <code>@staticmethod</code> <code>_normalize</code> (strip whitespace) and stores a <strong>tuple</strong> snapshot — defensive immutability, the Lesson 2 aliasing lesson applied at the class boundary.<li>Dunders: <code>__len__</code>, <code>__getitem__</code> (int → record; <code>slice</code> → <code>type(self)</code> re-wrapped; bad int → <code>IndexError</code>), <code>__iter__</code> (a fresh generator each call — never a one-shot shared iterator), <code>__contains__</code>, <code>__eq__</code> (<code>NotImplemented</code> for non-Datasets), <code>__lt__</code> (ordering by <code>(length, records)</code> so <code>sorted()</code> works), <code>__repr__</code> (short, count-based) and <code>__str__</code> (human summary with the first couple of records).<li>Alternative constructors as classmethods returning <code>Self</code>: <code>from_records</code>, <code>from_reader(reader)</code> (composition! just call <code>reader.read_all()</code>), <code>from_jsonl(path)</code>.<li>Functional, chainable methods <code>where(predicate)</code> and <code>transform(fn)</code> each return a new instance via <code>type(self)</code> — so they keep working on subclasses.<li><strong>Gotcha:</strong> defining <code>__eq__</code> makes instances unhashable unless you also define <code>__hash__</code>; <code>Dataset</code> stores an immutable tuple, so hashing the tuple (and the class name) is correct.</ul><h4 id=Task_5:_LabeledDataset_subclass_and_KeywordIndexer_callable>Task 5: <code>LabeledDataset</code> subclass and <code>KeywordIndexer</code> callable</h4><p><strong>Goal:</strong> inheritance + <code>super()</code>, and <code>__call__</code> in action.<p><strong>Tips:</strong><ul><li><code>LabeledDataset(Dataset)</code> adds <code>self.label</code> in <code>__init__</code>, calling <code>super().__init__(records)</code> first, and extends <code>__repr__</code> by composing <code>super().__repr__()</code>. Give it its own <code>__slots__ = ("label",)</code> — subclasses without slots silently regain a <code>__dict__</code>.<li><code>KeywordIndexer(vocab)</code> maps a record's whitespace-separated words to ids (lowercased, <code>dict.get</code> with an unknown-token fallback) — your Lesson 2 <code>word2id</code> reborn as a callable object via <code>__call__</code>, so pipelines can treat it like a function.</ul><h3 id=Reference_implementation>Reference implementation</h3><details><summary>Click to view the reference code (it is recommended to try it yourself first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#6a737d># lesson5/answer/dataset_storage.py — see that file for the complete,</span></span>
+<span class=giallo-l><span style=color:#6a737d># verified implementation (with a self-demo under</span></span>
+<span class=giallo-l><span style=color:#6a737d># if __name__ == "__main__":). The scaffold mirrors it task by task.</span></span></code></pre></details><h3 id=Acceptance_criteria>Acceptance criteria</h3><ul><li><input disabled type=checkbox> <code>uv run lesson5/src/dataset_storage.py</code> runs a demo without errors once all <code># TODO</code>s are implemented.<li><input disabled type=checkbox> <code>MemoryStorageReader</code> and <code>JsonlFileStorageReader</code> both pass <code>isinstance(..., StorageReader)</code> while a bare empty class does not.<li><input disabled type=checkbox> <code>with Timer("load") as t:</code> measures positive elapsed time, records history, and does <strong>not</strong> swallow exceptions raised in the block.<li><input disabled type=checkbox> <code>len(ds)</code>, <code>ds[0]</code>, <code>ds[2:5]</code> (still a <code>Dataset</code>/subclass), <code>"x" in ds</code>, <code>list(iter(ds))</code> twice without exhaustion, <code>ds1 == ds2</code>, and <code>sorted([ds_a, ds_b])</code> all behave like a native collection.<li><input disabled type=checkbox> <code>Dataset.from_reader(...)</code> and <code>Dataset.from_jsonl(...)</code> build datasets through the protocol; <code>LabeledDataset</code> keeps its label and type through slicing/<code>where</code>/<code>transform</code>; <code>KeywordIndexer(...)("Hello world")</code> returns a list of int ids.<li><input disabled type=checkbox> All checks pass: <code>uv run ruff check lesson5</code>, <code>uv run ruff format --check lesson5</code>, <code>uv run pytest lesson5/tests</code>.</ul><h3 id=Challenge_tasks_(optional)>Challenge tasks (optional)</h3><ul><li>Challenge 1: Add a <code>CsvFileStorageReader</code> that reads a CSV file and returns each data row as a <code>key=value</code> string — another structural protocol implementation, zero changes to <code>Dataset</code>.<li>Challenge 2: Make <code>Timer</code> reentrant-safe across threads by storing the start time per-instance (it already is) and add a <code>Timer.timed_block()</code> decorator factory using <code>functools.wraps</code> (Lesson 3 tie-in).<li>Challenge 3: Give <code>Dataset</code> a <code>__matmul__</code>-free "pipeline" flavor: implement <code>Dataset | Callable[[str], str]</code> via <code>__or__</code> so <code>ds | clean | tokenize</code> builds a transformed dataset.</ul><hr><h2 id=Starter_Code_(src/)>Starter Code (<code>src/</code>)</h2><h3 id=lesson5/src/dataset_storage.py><code>lesson5/src/dataset_storage.py</code></h3><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 5 starter: Protocol-based pluggable dataset storage.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Fill in every ``# </span><span style=color:#f97583>TODO</span><span style=color:#9ecbff>`` below, then check yourself:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run ruff check lesson5</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run pytest lesson5/tests</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson5/answer/dataset_storage.py   (reference demo)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Concepts in play: ``StrEnum``, ``typing.Protocol`` + ``@runtime_checkable``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>dunder methods (``__len__``, ``__getitem__``, ``__iter__``, ``__contains__``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>``__eq__``, ``__lt__``, ``__repr__``, ``__str__``, ``__call__``),</span></span>
+<span class=giallo-l><span style=color:#9ecbff>``__enter__``/``__exit__`` context managers, ``@contextlib.contextmanager``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>``@classmethod``/``@staticmethod``/``@property``, inheritance + ``super()``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>composition, and ``__slots__``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> json</span></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> tempfile</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable, Iterable, Iterator, Mapping, Sequence</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> contextlib</span><span style=color:#f97583> import</span><span> contextmanager</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> enum</span><span style=color:#f97583> import</span><span> StrEnum</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> pathlib</span><span style=color:#f97583> import</span><span> Path</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> Protocol, Self, runtime_checkable</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 1. Vocabulary: StrEnum + Protocol</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> StorageKind</span><span>(</span><span style=color:#b392f0>StrEnum</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Closed set of storage backends (members are real strings)."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: add MEMORY = "memory" and JSONL_FILE = "jsonl_file"</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    ...</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@runtime_checkable</span></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> StorageReader</span><span>(</span><span style=color:#b392f0>Protocol</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Anything with a ``kind`` and ``read_all()`` *is* a StorageReader.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Structural typing (PEP 544): implementations must NOT inherit from this</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    class. ``@runtime_checkable`` enables shape-only ``isinstance`` checks.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: declare the attribute `kind: StorageKind`</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: declare the method `def read_all(self) -> list[str]: ...`</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    ...</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 2. Two drop-in reader implementations (no inheritance from the protocol!)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> MemoryStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Serves records from an in-memory snapshot; ideal for tests."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: give this class __slots__ and a class-level `kind` attribute</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       (ClassVar[StorageKind] = StorageKind.MEMORY)</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __init__(records) should snapshot the input into a tuple</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: read_all() returns a fresh list copy each call (defensive copy)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> ()) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"snapshot records into self._records (tuple)"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> JsonlFileStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Serves the non-blank lines of a JSONL file, one record per line."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __slots__ + class-level kind (StorageKind.JSONL_FILE)</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __init__(path: str | Path) stores a pathlib.Path</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: read_all() opens with encoding="utf-8", skips blank lines</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       (hint: a walrus assignment inside a list comprehension works)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, path:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"store Path(path) on self._path"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 3. Timer: class-based context manager + @contextmanager twin</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> Timer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Times a ``with`` block using ``time.perf_counter()``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``__exit__`` always returns ``None`` — a timer measures, it never</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    suppresses exceptions raised in the block.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __slots__ = ("_elapsed", "_label", "_start", "_verbose")</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: import perf_counter from `time` and ClassVar from `typing`, then</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       declare class-level _history: ClassVar[dict[str, list[float]]] = {}</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "block"</span><span>,</span><span style=color:#f97583> *</span><span>, verbose:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: store label/verbose; _start = 0.0; _elapsed: float | None = None</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span><span>(</span><span style=color:#9ecbff>"initialize timer state"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>property</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> label</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return self._label</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>property</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> elapsed</span><span>(self) -></span><span style=color:#79b8ff> float</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: raise RuntimeError if no with-block has completed yet,</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       otherwise return self._elapsed</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __enter__</span><span>(self) -> Timer:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: record perf_counter() into self._start and return self</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       (the return value binds to the `as` target)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _start_now</span><span>(self) -> Timer:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: helper shared by __enter__ and `timed`:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       set self._start = perf_counter() and return self</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __exit__</span><span>(</span></span>
+<span class=giallo-l><span>        self,</span></span>
+<span class=giallo-l><span>        exc_type: type[</span><span style=color:#79b8ff>BaseException</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>        exc_value:</span><span style=color:#79b8ff> BaseException</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>        traceback:</span><span style=color:#79b8ff> object</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>    ) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: call self._finish() and return None (never suppress!)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _finish</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: compute elapsed = perf_counter() - self._start, store it,</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       append to _history under the label, print if verbose</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> history_for</span><span>(cls, label:</span><span style=color:#79b8ff> str</span><span>) -> tuple[</span><span style=color:#79b8ff>float</span><span>,</span><span style=color:#79b8ff> ...</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return all recorded durations for `label` (empty tuple if none)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> reset_history</span><span>(cls) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: clear the class-level history</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@contextmanager</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> timed</span><span>(label:</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#f97583> *</span><span>, verbose:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>) -> Iterator[Timer]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Generator-based twin of ``Timer`` (``@contextlib.contextmanager``).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Code before ``yield`` = ``__enter__``; code after ``yield`` (in a</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``finally``!) = ``__exit__`` and must run even when the block raises.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: create a Timer, start it with timer._start_now() (no `with` here,</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       so __enter__ never runs — start the clock yourself!),</span></span>
+<span class=giallo-l><span style=color:#6a737d>    #       then try: yield it, finally: finish it</span></span>
+<span class=giallo-l><span style=color:#f97583>    raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 4. Dataset: a Pythonic sliceable container</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> Dataset</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """An immutable-snapshot collection of text records that behaves like a</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    native Python sequence: ``len()``, indexing, slicing, ``in``, iteration,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    equality, ordering, ``repr``/``str`` — all via dunders."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __slots__ = ("_records",)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> ()) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: snapshot a tuple of self._normalize(record) for each record</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- construction -------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>staticmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _normalize</span><span>(record:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Stateless helper: trim surrounding whitespace."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return str(record).strip()</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_records</span><span>(cls, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return cls(records)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_reader</span><span>(cls, reader: StorageReader) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: COMPOSITION — build from reader.read_all()</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_jsonl</span><span>(cls, path:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Path) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: convenience constructor over JsonlFileStorageReader(path)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- dunder data model ---------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __len__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: number of records</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __getitem__</span><span>(self, index:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> |</span><span style=color:#79b8ff> slice</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: slice -> self._clone(self._records[index]) (same class!)</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: int -> the record (IndexError for bad indices is automatic)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __iter__</span><span>(self) -> Iterator[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: yield from self._records  (fresh generator each call —</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       iterating twice must be safe)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __contains__</span><span>(self, record:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: membership test against the snapshot</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __eq__</span><span>(self, other:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: strict same-type equality (type(other) is not type(self) -></span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       return NotImplemented); compare record tuples</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __hash__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: defining __eq__ removed the inherited hash — restore a</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       consistent one, e.g. hash((type(self).__name__, self._records))</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __lt__</span><span>(self, other:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: order by (length, records) so sorted() works; NotImplemented</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       for different types</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: short and count-based: "Dataset(records=3)"-style</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __str__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: human summary: record count + preview of the first 2 records</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- extension points & chainable ops ------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _clone</span><span>(self, records: Sequence[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Re-wrap records as the same class; subclasses override this."""</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: return type(self)(records)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> where</span><span>(self, predicate: Callable[[</span><span style=color:#79b8ff>str</span><span>],</span><span style=color:#79b8ff> bool</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: new dataset with records matching the predicate (chainable)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> transform</span><span>(self, function: Callable[[</span><span style=color:#79b8ff>str</span><span>],</span><span style=color:#79b8ff> str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: new dataset with `function` applied to every record</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> to_list</span><span>(self) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: plain list copy of the records</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> LabeledDataset</span><span>(</span><span style=color:#b392f0>Dataset</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """INHERITANCE: is-a Dataset, plus a label — extended via ``super()``."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __slots__ = ("label",)  — subclasses need their own slots</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> (), label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "unlabeled"</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: super().__init__(records) FIRST, then self.label = label</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: compose the parent's repr: f"{super().__repr__()}, label=...!r}"</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _clone</span><span>(self, records: Sequence[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: keep the label through slicing / where / transform</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> KeywordIndexer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """A callable object: ``indexer("hello world") -> list[int]``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    The Lesson 2 ``word2id`` vocabulary, wrapped in ``__call__`` so pipelines</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    can treat the instance like a plain function.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: __slots__ = ("_unk_id", "_vocab")</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, vocab: Mapping[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> int</span><span>],</span><span style=color:#f97583> *</span><span>, unk_id:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> = -</span><span style=color:#79b8ff>1</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: store a lowercased dict copy of vocab and the unk id</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __call__</span><span>(self, record:</span><span style=color:#79b8ff> str</span><span>) -> list[</span><span style=color:#79b8ff>int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: map each whitespace-separated word (lowercased) to its id,</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #       falling back to unk_id for unknown words (dict.get)</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __len__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: vocabulary size</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        #</span><span style=color:#f97583> TODO</span><span style=color:#6a737d>: "KeywordIndexer(vocab_size=..., unk_id=...)"</span></span>
+<span class=giallo-l><span style=color:#f97583>        raise</span><span style=color:#79b8ff> NotImplementedError</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 5. Self-demo (no stray files: tempdir is cleaned up automatically)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _extract_text</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    payload:</span><span style=color:#79b8ff> object</span><span style=color:#f97583> =</span><span> json.loads(line)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> isinstance</span><span>(payload,</span><span style=color:#79b8ff> dict</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> str</span><span>(payload.get(</span><span style=color:#9ecbff>"text"</span><span>,</span><span style=color:#9ecbff> ""</span><span>))</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> str</span><span>(payload)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _demo</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    Timer.reset_history()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- protocol + two structural backends ----------------------------------</span></span>
+<span class=giallo-l><span>    memory</span><span style=color:#f97583> =</span><span> MemoryStorageReader([</span><span style=color:#9ecbff>"  alpha  "</span><span>,</span><span style=color:#9ecbff> "beta"</span><span>,</span><span style=color:#9ecbff> "gamma"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> tempfile.TemporaryDirectory()</span><span style=color:#f97583> as</span><span> tmp:</span></span>
+<span class=giallo-l><span>        path</span><span style=color:#f97583> =</span><span> Path(tmp)</span><span style=color:#f97583> /</span><span style=color:#9ecbff> "prompts.jsonl"</span></span>
+<span class=giallo-l><span>        path.write_text(</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "Hello world"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "The quick brown fox"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "Another prompt line"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span><span>,</span></span>
+<span class=giallo-l><span style=color:#ffab70>            encoding</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"utf-8"</span><span>,</span></span>
+<span class=giallo-l><span>        )</span></span>
+<span class=giallo-l><span>        jsonl</span><span style=color:#f97583> =</span><span> JsonlFileStorageReader(path)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>            f</span><span style=color:#9ecbff>"isinstance checks: memory=</span><span style=color:#79b8ff>{isinstance</span><span>(memory, StorageReader)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>            f</span><span style=color:#9ecbff>"jsonl=</span><span style=color:#79b8ff>{isinstance</span><span>(jsonl, StorageReader)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>        )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>        raw</span><span style=color:#f97583> =</span><span> Dataset.from_reader(jsonl)</span><span style=color:#6a737d>  # raw JSONL lines</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> raw.transform(_extract_text)</span><span style=color:#6a737d>  # pull out the "text" field</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"raw jsonl dataset: </span><span style=color:#79b8ff>{</span><span>raw</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"extracted:         </span><span style=color:#79b8ff>{</span><span>ds</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> -> </span><span style=color:#79b8ff>{</span><span>ds.to_list()</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- sliceable container --------------------------------------------------</span></span>
+<span class=giallo-l><span>    base</span><span style=color:#f97583> =</span><span> Dataset.from_records([</span><span style=color:#9ecbff>"  Hello world  "</span><span>,</span><span style=color:#9ecbff> "The quick brown fox"</span><span>,</span><span style=color:#9ecbff> "extra"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"len=</span><span style=color:#79b8ff>{len</span><span>(base)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, first=</span><span style=color:#79b8ff>{</span><span>base[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, slice=</span><span style=color:#79b8ff>{</span><span>base[</span><span style=color:#79b8ff>1</span><span>:]</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"'hello world' in ds: </span><span style=color:#79b8ff>{</span><span style=color:#9ecbff>'Hello world'</span><span style=color:#f97583> in</span><span> base</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"sorted: </span><span style=color:#79b8ff>{sorted</span><span>([base.where(</span><span style=color:#f97583>lambda</span><span> r: r</span><span style=color:#f97583> !=</span><span style=color:#9ecbff> 'extra'</span><span>), base])</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    labeled</span><span style=color:#f97583> =</span><span> LabeledDataset(base.to_list(),</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"demo-set"</span><span>)</span></span>
+<span class=giallo-l><span>    sliced</span><span style=color:#f97583> =</span><span> labeled[</span><span style=color:#79b8ff>1</span><span>:]</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"subclass slice keeps type/label: </span><span style=color:#79b8ff>{type</span><span>(sliced).</span><span style=color:#79b8ff>__name__}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"label=</span><span style=color:#79b8ff>{</span><span>sliced.label</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- timer context managers ------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> Timer(</span><span style=color:#9ecbff>"load"</span><span>)</span><span style=color:#f97583> as</span><span> timer:</span></span>
+<span class=giallo-l><span>        total</span><span style=color:#f97583> =</span><span style=color:#79b8ff> sum</span><span>(</span><span style=color:#79b8ff>len</span><span>(record)</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span> ds)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"Timer recorded </span><span style=color:#79b8ff>{</span><span>timer.elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s, chars=</span><span style=color:#79b8ff>{</span><span>total</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> timed(</span><span style=color:#9ecbff>"transform"</span><span>)</span><span style=color:#f97583> as</span><span> gen_timer:</span></span>
+<span class=giallo-l><span>        _</span><span style=color:#f97583> =</span><span> ds.transform(</span><span style=color:#79b8ff>str</span><span>.lower)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"timed() recorded </span><span style=color:#79b8ff>{</span><span>gen_timer.elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"history: load=</span><span style=color:#79b8ff>{</span><span>Timer.history_for(</span><span style=color:#9ecbff>'load'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"transform=</span><span style=color:#79b8ff>{</span><span>Timer.history_for(</span><span style=color:#9ecbff>'transform'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- callable indexer -------------------------------------------------------</span></span>
+<span class=giallo-l><span>    vocab</span><span style=color:#f97583> =</span><span> {</span><span style=color:#9ecbff>"hello"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "world"</span><span>:</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#9ecbff> "the"</span><span>:</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#9ecbff> "quick"</span><span>:</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#9ecbff> "brown"</span><span>:</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#9ecbff> "fox"</span><span>:</span><span style=color:#79b8ff> 5</span><span>}</span></span>
+<span class=giallo-l><span>    indexer</span><span style=color:#f97583> =</span><span> KeywordIndexer(vocab)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>indexer</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: ids=</span><span style=color:#79b8ff>{</span><span>indexer(</span><span style=color:#9ecbff>'Hello WORLD unknown'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span>    _demo()</span></span></code></pre><hr><h2 id=Run_&_Verify_with_uv>Run & Verify with <code>uv</code></h2><p>From <code>python-full-track/</code>:<pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=shellscript><span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run pytest lesson5/tests</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff check lesson5</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run ruff format</span><span style=color:#79b8ff> --check</span><span style=color:#9ecbff> lesson5</span></span>
+<span class=giallo-l><span style=color:#b392f0>uv</span><span style=color:#9ecbff> run lesson5/answer/dataset_storage.py</span></span></code></pre><h2 id=Complete_Reference_Implementation_(answer/)>Complete Reference Implementation (<code>answer/</code>)</h2><details><summary>View <code>lesson5/answer/dataset_storage.py</code> (try implementing <code>src/</code> first)</summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 5 reference solution: Protocol-based pluggable dataset storage.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Demonstrates, in one coherent module:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>- ``StrEnum`` (``StorageKind``) and a ``@runtime_checkable`` ``Protocol``</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  (``StorageReader``) — the pluggable-backend seam.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>- Two structural implementations (``MemoryStorageReader``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  ``JsonlFileStorageReader``) that satisfy the protocol without inheriting</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  from it.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>- ``Timer`` — a class-based context manager (``__enter__``/``__exit__``) with</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  a ``@property`` and classmethod-managed history, plus ``timed`` — its</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  ``@contextlib.contextmanager`` twin.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>- ``Dataset`` — a ``__slots__`` container with rich dunder support</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  (``__len__``, ``__getitem__``, ``__iter__``, ``__contains__``, ``__eq__``,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  ``__lt__``, ``__repr__``, ``__str__``), ``@classmethod`` alternative</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  constructors composing a reader, and chainable ``where``/``transform``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>- ``LabeledDataset(Dataset)`` — inheritance and ``super()``.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>- ``KeywordIndexer`` — a callable object via ``__call__`` (Lesson 2's</span></span>
+<span class=giallo-l><span style=color:#9ecbff>  ``word2id`` reborn).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>Run the self-demo:</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    uv run lesson5/answer/dataset_storage.py</span></span>
+<span class=giallo-l><span style=color:#9ecbff>"""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> json</span></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> tempfile</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> collections.abc</span><span style=color:#f97583> import</span><span> Callable, Iterable, Iterator, Mapping, Sequence</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> contextlib</span><span style=color:#f97583> import</span><span> contextmanager</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> enum</span><span style=color:#f97583> import</span><span> StrEnum</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> pathlib</span><span style=color:#f97583> import</span><span> Path</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> time</span><span style=color:#f97583> import</span><span> perf_counter</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> typing</span><span style=color:#f97583> import</span><span> ClassVar, Protocol, Self, runtime_checkable</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 1. Vocabulary: StrEnum + Protocol</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> StorageKind</span><span>(</span><span style=color:#b392f0>StrEnum</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Closed set of storage backends (members are real strings)."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    MEMORY</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "memory"</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    JSONL_FILE</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "jsonl_file"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@runtime_checkable</span></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> StorageReader</span><span>(</span><span style=color:#b392f0>Protocol</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Anything with a ``kind`` and ``read_all()`` *is* a StorageReader.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Structural typing (PEP 544): implementations do NOT inherit from this</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    class. ``@runtime_checkable`` lets ``isinstance()`` do a shape-only check</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    (presence of members, not signatures). ``issubclass()`` still raises</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``TypeError`` because the protocol has a non-method member.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    kind: StorageKind</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> read_all</span><span>(self) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span><span style=color:#79b8ff> ...</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 2. Two drop-in reader implementations (no inheritance from the protocol!)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> MemoryStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Serves records from an in-memory snapshot; ideal for tests."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"_records"</span><span>,)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    kind: ClassVar[StorageKind]</span><span style=color:#f97583> =</span><span> StorageKind.</span><span style=color:#79b8ff>MEMORY</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> ()) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._records</span><span style=color:#f97583> =</span><span style=color:#79b8ff> tuple</span><span>(records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> read_all</span><span>(self) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Fresh list every call: a defensive copy — callers may mutate it</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # without corrupting the source.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> list</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> JsonlFileStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Serves the non-blank lines of a JSONL file, one record per line."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"_path"</span><span>,)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    kind: ClassVar[StorageKind]</span><span style=color:#f97583> =</span><span> StorageKind.</span><span style=color:#79b8ff>JSONL_FILE</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, path:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._path</span><span style=color:#f97583> =</span><span> Path(path)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> read_all</span><span>(self) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span style=color:#79b8ff> self</span><span>._path.open(</span><span style=color:#ffab70>encoding</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"utf-8"</span><span>)</span><span style=color:#f97583> as</span><span style=color:#ffab70> file</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span> [stripped</span><span style=color:#f97583> for</span><span> line</span><span style=color:#f97583> in</span><span style=color:#ffab70> file</span><span style=color:#f97583> if</span><span> (stripped</span><span style=color:#f97583> :=</span><span> line.strip())]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 3. Timer: class-based context manager + @contextmanager twin</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> Timer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Times a ``with`` block using ``time.perf_counter()``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``__exit__`` always returns ``None`` — a timer measures, it never</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    suppresses exceptions raised in the block.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"_elapsed"</span><span>,</span><span style=color:#9ecbff> "_label"</span><span>,</span><span style=color:#9ecbff> "_start"</span><span>,</span><span style=color:#9ecbff> "_verbose"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    _history: ClassVar[dict[</span><span style=color:#79b8ff>str</span><span>, list[</span><span style=color:#79b8ff>float</span><span>]]]</span><span style=color:#f97583> =</span><span> {}</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "block"</span><span>,</span><span style=color:#f97583> *</span><span>, verbose:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._label</span><span style=color:#f97583> =</span><span> label</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._verbose</span><span style=color:#f97583> =</span><span> verbose</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._start</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._elapsed:</span><span style=color:#79b8ff> float</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span style=color:#f97583> =</span><span style=color:#79b8ff> None</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>property</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> label</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._label</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>property</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> elapsed</span><span>(self) -></span><span style=color:#79b8ff> float</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Seconds measured by the last completed ``with`` block."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> self</span><span>._elapsed</span><span style=color:#f97583> is</span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>            message</span><span style=color:#f97583> = f</span><span style=color:#9ecbff>"Timer </span><span style=color:#79b8ff>{self</span><span>._label</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> has not completed a with-block yet"</span></span>
+<span class=giallo-l><span style=color:#f97583>            raise</span><span style=color:#79b8ff> RuntimeError</span><span>(message)</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._elapsed</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __enter__</span><span>(self) -> Timer:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # The return value is what binds to the `as` target.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._start_now()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _start_now</span><span>(self) -> Timer:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._start</span><span style=color:#f97583> =</span><span> perf_counter()</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __exit__</span><span>(</span></span>
+<span class=giallo-l><span>        self,</span></span>
+<span class=giallo-l><span>        exc_type: type[</span><span style=color:#79b8ff>BaseException</span><span>]</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>        exc_value:</span><span style=color:#79b8ff> BaseException</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>        traceback:</span><span style=color:#79b8ff> object</span><span style=color:#f97583> |</span><span style=color:#79b8ff> None</span><span>,</span></span>
+<span class=giallo-l><span>    ) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Runs on clean exit (all args None) AND on exceptions. Returning</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # None means "do not suppress" — the exception propagates normally.</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._finish()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _finish</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._elapsed</span><span style=color:#f97583> =</span><span> perf_counter()</span><span style=color:#f97583> -</span><span style=color:#79b8ff> self</span><span>._start</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._history.setdefault(</span><span style=color:#79b8ff>self</span><span>._label, []).append(</span><span style=color:#79b8ff>self</span><span>._elapsed)</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> self</span><span>._verbose:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>            print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"[Timer] </span><span style=color:#79b8ff>{self</span><span>._label</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: </span><span style=color:#79b8ff>{self</span><span>._elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> history_for</span><span>(cls, label:</span><span style=color:#79b8ff> str</span><span>) -> tuple[</span><span style=color:#79b8ff>float</span><span>,</span><span style=color:#79b8ff> ...</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """All recorded durations for ``label``, in completion order."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> tuple</span><span>(</span><span style=color:#79b8ff>cls</span><span>._history.get(label, ()))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> reset_history</span><span>(cls) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        cls</span><span>._history.clear()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@contextmanager</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> timed</span><span>(label:</span><span style=color:#79b8ff> str</span><span>,</span><span style=color:#f97583> *</span><span>, verbose:</span><span style=color:#79b8ff> bool</span><span style=color:#f97583> =</span><span style=color:#79b8ff> False</span><span>) -> Iterator[Timer]:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """Generator-based twin of ``Timer`` (``@contextlib.contextmanager``).</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    Code before ``yield`` = ``__enter__``; code after ``yield`` (here, in the</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    ``finally``) = ``__exit__`` and runs even when the block raises.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l><span>    timer</span><span style=color:#f97583> =</span><span> Timer(label,</span><span style=color:#ffab70> verbose</span><span style=color:#f97583>=</span><span>verbose)</span></span>
+<span class=giallo-l><span>    timer._start_now()</span><span style=color:#6a737d>  # start the clock (no __enter__ here — no `with` yet)</span></span>
+<span class=giallo-l><span style=color:#f97583>    try</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        yield</span><span> timer</span></span>
+<span class=giallo-l><span style=color:#f97583>    finally</span><span>:</span></span>
+<span class=giallo-l><span>        timer._finish()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 4. Dataset: a Pythonic sliceable container</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> Dataset</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """An immutable-snapshot collection of text records that behaves like a</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    native Python sequence: ``len()``, indexing, slicing, ``in``, iteration,</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    equality, ordering, ``repr``/``str`` — all via dunders."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"_records"</span><span>,)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> ()) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Snapshot into a tuple + normalize: defensive immutability at the</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # class boundary (the Lesson 2 aliasing lesson, applied).</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._records</span><span style=color:#f97583> =</span><span style=color:#79b8ff> tuple</span><span>(</span><span style=color:#79b8ff>self</span><span>._normalize(record)</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span> records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- construction -------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>staticmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _normalize</span><span>(record:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Stateless helper: trim surrounding whitespace."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> str</span><span>(record).strip()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_records</span><span>(cls, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Build from any iterable of strings (``cls`` keeps the subclass)."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> cls</span><span>(records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_reader</span><span>(cls, reader: StorageReader) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """COMPOSITION: use *any* object satisfying the protocol."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> cls</span><span>(reader.read_all())</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>    @</span><span style=color:#79b8ff>classmethod</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> from_jsonl</span><span>(cls, path:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Path) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Convenience constructor over ``JsonlFileStorageReader``."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> cls</span><span>.from_reader(JsonlFileStorageReader(path))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- dunder data model ---------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __len__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> len</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __getitem__</span><span>(self, index:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> |</span><span style=color:#79b8ff> slice</span><span>) -></span><span style=color:#79b8ff> str</span><span style=color:#f97583> |</span><span> Self:</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> isinstance</span><span>(index,</span><span style=color:#79b8ff> slice</span><span>):</span></span>
+<span class=giallo-l><span style=color:#6a737d>            # Slices return the SAME container type (subclass-aware).</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#79b8ff> self</span><span>._clone(</span><span style=color:#79b8ff>self</span><span>._records[index])</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Bad int indices must raise IndexError — loops rely on it.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._records[index]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __iter__</span><span>(self) -> Iterator[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # A fresh generator per call: iterating twice is safe (no</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # exhausted-iterator trap from Lesson 2).</span></span>
+<span class=giallo-l><span style=color:#f97583>        yield from</span><span style=color:#79b8ff> self</span><span>._records</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __contains__</span><span>(self, record:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> record</span><span style=color:#f97583> in</span><span style=color:#79b8ff> self</span><span>._records</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __eq__</span><span>(self, other:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Strict same-type equality: a LabeledDataset is not just a Dataset.</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> type</span><span>(other)</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> type</span><span>(</span><span style=color:#79b8ff>self</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#79b8ff> NotImplemented</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._records</span><span style=color:#f97583> ==</span><span> other._records</span><span style=color:#6a737d>  # type: ignore[comparison-overlap]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __hash__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Defining __eq__ removes the inherited hash — restore it. Equal</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # objects (same type + records) hash equally.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> hash</span><span>((</span><span style=color:#79b8ff>type</span><span>(</span><span style=color:#79b8ff>self</span><span>).</span><span style=color:#79b8ff>__name__</span><span>,</span><span style=color:#79b8ff> self</span><span>._records))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __lt__</span><span>(self, other:</span><span style=color:#79b8ff> object</span><span>) -></span><span style=color:#79b8ff> bool</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Order by (length, records) so sorted() works on same-type groups.</span></span>
+<span class=giallo-l><span style=color:#f97583>        if</span><span style=color:#79b8ff> type</span><span>(other)</span><span style=color:#f97583> is not</span><span style=color:#79b8ff> type</span><span>(</span><span style=color:#79b8ff>self</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            return</span><span style=color:#79b8ff> NotImplemented</span></span>
+<span class=giallo-l><span>        pair</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>len</span><span>(</span><span style=color:#79b8ff>self</span><span>._records),</span><span style=color:#79b8ff> self</span><span>._records)</span></span>
+<span class=giallo-l><span>        other_pair</span><span style=color:#f97583> =</span><span> (</span><span style=color:#79b8ff>len</span><span>(other._records), other._records)</span><span style=color:#6a737d>  # type: ignore[attr-defined]</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> pair</span><span style=color:#f97583> &lt;</span><span> other_pair</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Unambiguous and short — summarize, never dump everything.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{type</span><span>(</span><span style=color:#79b8ff>self</span><span>).</span><span style=color:#79b8ff>__name__}</span><span style=color:#9ecbff>(records=</span><span style=color:#79b8ff>{len</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>)"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __str__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Human-readable summary with a small preview.</span></span>
+<span class=giallo-l><span>        preview</span><span style=color:#f97583> =</span><span style=color:#9ecbff> ", "</span><span>.join(</span><span style=color:#79b8ff>repr</span><span>(record)</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span style=color:#79b8ff> self</span><span>._records[:</span><span style=color:#79b8ff>2</span><span>])</span></span>
+<span class=giallo-l><span>        suffix</span><span style=color:#f97583> =</span><span style=color:#9ecbff> " ..."</span><span style=color:#f97583> if</span><span style=color:#79b8ff> len</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 2</span><span style=color:#f97583> else</span><span style=color:#9ecbff> ""</span></span>
+<span class=giallo-l><span>        prefix</span><span style=color:#f97583> = f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{type</span><span>(</span><span style=color:#79b8ff>self</span><span>).</span><span style=color:#79b8ff>__name__}</span><span style=color:#9ecbff> with </span><span style=color:#79b8ff>{len</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> record(s):"</span></span>
+<span class=giallo-l><span style=color:#f97583>        return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>prefix</span><span style=color:#79b8ff>} {</span><span>preview</span><span style=color:#79b8ff>}{</span><span>suffix</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- extension points & chainable ops ------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _clone</span><span>(self, records: Sequence[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """Re-wrap records as the same class; subclasses override this."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> type</span><span>(</span><span style=color:#79b8ff>self</span><span>)(records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> where</span><span>(self, predicate: Callable[[</span><span style=color:#79b8ff>str</span><span>],</span><span style=color:#79b8ff> bool</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """New dataset with records matching ``predicate`` (chainable)."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._clone([record</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span style=color:#79b8ff> self</span><span>._records</span><span style=color:#f97583> if</span><span> predicate(record)])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> transform</span><span>(self, function: Callable[[</span><span style=color:#79b8ff>str</span><span>],</span><span style=color:#79b8ff> str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        """New dataset with ``function`` applied to every record."""</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> self</span><span>._clone([function(record)</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span style=color:#79b8ff> self</span><span>._records])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> to_list</span><span>(self) -> list[</span><span style=color:#79b8ff>str</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> list</span><span>(</span><span style=color:#79b8ff>self</span><span>._records)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> LabeledDataset</span><span>(</span><span style=color:#b392f0>Dataset</span><span>):</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """INHERITANCE: is-a Dataset, plus a label — extended via ``super()``."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"label"</span><span>,)</span><span style=color:#6a737d>  # subclasses need their own slots</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, records: Iterable[</span><span style=color:#79b8ff>str</span><span>]</span><span style=color:#f97583> =</span><span> (), label:</span><span style=color:#79b8ff> str</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "unlabeled"</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        super</span><span>().</span><span style=color:#79b8ff>__init__</span><span>(records)</span><span style=color:#6a737d>  # base setup first...</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>.label</span><span style=color:#f97583> =</span><span> label</span><span style=color:#6a737d>  # ...then the extension</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Compose the parent's repr instead of replacing it.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{super</span><span>().</span><span style=color:#79b8ff>__repr__</span><span>()</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, label=</span><span style=color:#79b8ff>{self</span><span>.label</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> _clone</span><span>(self, records: Sequence[</span><span style=color:#79b8ff>str</span><span>]) -> Self:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Keep the label through slicing / where / transform.</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> type</span><span>(</span><span style=color:#79b8ff>self</span><span>)(records,</span><span style=color:#79b8ff> self</span><span>.label)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> KeywordIndexer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """A callable object: ``indexer("hello world") -> list[int]``.</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#9ecbff>    The Lesson 2 ``word2id`` vocabulary, wrapped in ``__call__`` so pipelines</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    can treat the instance like a plain function.</span></span>
+<span class=giallo-l><span style=color:#9ecbff>    """</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>    __slots__</span><span style=color:#f97583> =</span><span> (</span><span style=color:#9ecbff>"_unk_id"</span><span>,</span><span style=color:#9ecbff> "_vocab"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __init__</span><span>(self, vocab: Mapping[</span><span style=color:#79b8ff>str</span><span>,</span><span style=color:#79b8ff> int</span><span>],</span><span style=color:#f97583> *</span><span>, unk_id:</span><span style=color:#79b8ff> int</span><span style=color:#f97583> = -</span><span style=color:#79b8ff>1</span><span>) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._vocab</span><span style=color:#f97583> =</span><span> {word.lower(): idx</span><span style=color:#f97583> for</span><span> word, idx</span><span style=color:#f97583> in</span><span> vocab.items()}</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        self</span><span>._unk_id</span><span style=color:#f97583> =</span><span> unk_id</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __call__</span><span>(self, record:</span><span style=color:#79b8ff> str</span><span>) -> list[</span><span style=color:#79b8ff>int</span><span>]:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> [</span><span style=color:#79b8ff>self</span><span>._vocab.get(word,</span><span style=color:#79b8ff> self</span><span>._unk_id)</span><span style=color:#f97583> for</span><span> word</span><span style=color:#f97583> in</span><span> record.lower().split()]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __len__</span><span>(self) -></span><span style=color:#79b8ff> int</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> len</span><span>(</span><span style=color:#79b8ff>self</span><span>._vocab)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#79b8ff> __repr__</span><span>(self) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return f</span><span style=color:#9ecbff>"KeywordIndexer(vocab_size=</span><span style=color:#79b8ff>{len</span><span>(</span><span style=color:#79b8ff>self</span><span>._vocab)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, unk_id=</span><span style=color:#79b8ff>{self</span><span>._unk_id</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>)"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#6a737d># 5. Self-demo (no stray files: tempdir is cleaned up automatically)</span></span>
+<span class=giallo-l><span style=color:#6a737d># ---------------------------------------------------------------------------</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _extract_text</span><span>(line:</span><span style=color:#79b8ff> str</span><span>) -></span><span style=color:#79b8ff> str</span><span>:</span></span>
+<span class=giallo-l><span>    payload:</span><span style=color:#79b8ff> object</span><span style=color:#f97583> =</span><span> json.loads(line)</span></span>
+<span class=giallo-l><span style=color:#f97583>    if</span><span style=color:#79b8ff> isinstance</span><span>(payload,</span><span style=color:#79b8ff> dict</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span style=color:#79b8ff> str</span><span>(payload.get(</span><span style=color:#9ecbff>"text"</span><span>,</span><span style=color:#9ecbff> ""</span><span>))</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span style=color:#79b8ff> str</span><span>(payload)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _demo</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    Timer.reset_history()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- protocol + two structural backends ----------------------------------</span></span>
+<span class=giallo-l><span>    memory</span><span style=color:#f97583> =</span><span> MemoryStorageReader([</span><span style=color:#9ecbff>"  alpha  "</span><span>,</span><span style=color:#9ecbff> "beta"</span><span>,</span><span style=color:#9ecbff> "gamma"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> tempfile.TemporaryDirectory()</span><span style=color:#f97583> as</span><span> tmp:</span></span>
+<span class=giallo-l><span>        path</span><span style=color:#f97583> =</span><span> Path(tmp)</span><span style=color:#f97583> /</span><span style=color:#9ecbff> "prompts.jsonl"</span></span>
+<span class=giallo-l><span>        path.write_text(</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "Hello world"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "The quick brown fox"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span></span>
+<span class=giallo-l><span style=color:#9ecbff>            '{"text": "Another prompt line"}</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>'</span><span>,</span></span>
+<span class=giallo-l><span style=color:#ffab70>            encoding</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"utf-8"</span><span>,</span></span>
+<span class=giallo-l><span>        )</span></span>
+<span class=giallo-l><span>        jsonl</span><span style=color:#f97583> =</span><span> JsonlFileStorageReader(path)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>            f</span><span style=color:#9ecbff>"isinstance checks: memory=</span><span style=color:#79b8ff>{isinstance</span><span>(memory, StorageReader)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>            f</span><span style=color:#9ecbff>"jsonl=</span><span style=color:#79b8ff>{isinstance</span><span>(jsonl, StorageReader)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>        )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>        raw</span><span style=color:#f97583> =</span><span> Dataset.from_reader(jsonl)</span><span style=color:#6a737d>  # raw JSONL lines</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> raw.transform(_extract_text)</span><span style=color:#6a737d>  # pull out the "text" field</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"raw jsonl dataset: </span><span style=color:#79b8ff>{</span><span>raw</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>        print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"extracted:         </span><span style=color:#79b8ff>{</span><span>ds</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff> -> </span><span style=color:#79b8ff>{</span><span>ds.to_list()</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- sliceable container --------------------------------------------------</span></span>
+<span class=giallo-l><span>    base</span><span style=color:#f97583> =</span><span> Dataset.from_records([</span><span style=color:#9ecbff>"  Hello world  "</span><span>,</span><span style=color:#9ecbff> "The quick brown fox"</span><span>,</span><span style=color:#9ecbff> "extra"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"len=</span><span style=color:#79b8ff>{len</span><span>(base)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, first=</span><span style=color:#79b8ff>{</span><span>base[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, slice=</span><span style=color:#79b8ff>{</span><span>base[</span><span style=color:#79b8ff>1</span><span>:]</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"'hello world' in ds: </span><span style=color:#79b8ff>{</span><span style=color:#9ecbff>'Hello world'</span><span style=color:#f97583> in</span><span> base</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"sorted: </span><span style=color:#79b8ff>{sorted</span><span>([base.where(</span><span style=color:#f97583>lambda</span><span> r: r</span><span style=color:#f97583> !=</span><span style=color:#9ecbff> 'extra'</span><span>), base])</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span>    labeled</span><span style=color:#f97583> =</span><span> LabeledDataset(base.to_list(),</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"demo-set"</span><span>)</span></span>
+<span class=giallo-l><span>    sliced</span><span style=color:#f97583> =</span><span> labeled[</span><span style=color:#79b8ff>1</span><span>:]</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"subclass slice keeps type/label: </span><span style=color:#79b8ff>{type</span><span>(sliced).</span><span style=color:#79b8ff>__name__}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"label=</span><span style=color:#79b8ff>{</span><span>sliced.label</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- timer context managers ------------------------------------------------</span></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> Timer(</span><span style=color:#9ecbff>"load"</span><span>)</span><span style=color:#f97583> as</span><span> timer:</span></span>
+<span class=giallo-l><span>        total</span><span style=color:#f97583> =</span><span style=color:#79b8ff> sum</span><span>(</span><span style=color:#79b8ff>len</span><span>(record)</span><span style=color:#f97583> for</span><span> record</span><span style=color:#f97583> in</span><span> ds)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"Timer recorded </span><span style=color:#79b8ff>{</span><span>timer.elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s, chars=</span><span style=color:#79b8ff>{</span><span>total</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    with</span><span> timed(</span><span style=color:#9ecbff>"transform"</span><span>)</span><span style=color:#f97583> as</span><span> gen_timer:</span></span>
+<span class=giallo-l><span>        _</span><span style=color:#f97583> =</span><span> ds.transform(</span><span style=color:#79b8ff>str</span><span>.lower)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"timed() recorded </span><span style=color:#79b8ff>{</span><span>gen_timer.elapsed</span><span style=color:#f97583>:.6f</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>s"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"history: load=</span><span style=color:#79b8ff>{</span><span>Timer.history_for(</span><span style=color:#9ecbff>'load'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>, "</span></span>
+<span class=giallo-l><span style=color:#f97583>        f</span><span style=color:#9ecbff>"transform=</span><span style=color:#79b8ff>{</span><span>Timer.history_for(</span><span style=color:#9ecbff>'transform'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span></span>
+<span class=giallo-l><span>    )</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#6a737d>    # -- callable indexer -------------------------------------------------------</span></span>
+<span class=giallo-l><span>    vocab</span><span style=color:#f97583> =</span><span> {</span><span style=color:#9ecbff>"hello"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "world"</span><span>:</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#9ecbff> "the"</span><span>:</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#9ecbff> "quick"</span><span>:</span><span style=color:#79b8ff> 3</span><span>,</span><span style=color:#9ecbff> "brown"</span><span>:</span><span style=color:#79b8ff> 4</span><span>,</span><span style=color:#9ecbff> "fox"</span><span>:</span><span style=color:#79b8ff> 5</span><span>}</span></span>
+<span class=giallo-l><span>    indexer</span><span style=color:#f97583> =</span><span> KeywordIndexer(vocab)</span></span>
+<span class=giallo-l><span style=color:#79b8ff>    print</span><span>(</span><span style=color:#f97583>f</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>{</span><span>indexer</span><span style=color:#f97583>!r</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>: ids=</span><span style=color:#79b8ff>{</span><span>indexer(</span><span style=color:#9ecbff>'Hello WORLD unknown'</span><span>)</span><span style=color:#79b8ff>}</span><span style=color:#9ecbff>"</span><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>if</span><span style=color:#79b8ff> __name__</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "__main__"</span><span>:</span></span>
+<span class=giallo-l><span>    _demo()</span></span></code></pre></details><h2 id=Test_Suite_(tests/)>Test Suite (<code>tests/</code>)</h2><details><summary>View <code>lesson5/tests/test_dataset_storage.py</code></summary><pre class=giallo style=color:#e1e4e8;background-color:#24292e><code data-lang=python><span class=giallo-l><span style=color:#9ecbff>"""Lesson 5 tests: Protocol readers, Timer context managers, Dataset dunders."""</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span style=color:#79b8ff> __future__</span><span style=color:#f97583> import</span><span> annotations</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> json</span></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> pathlib</span><span style=color:#f97583> import</span><span> Path</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>import</span><span> pytest</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>from</span><span> lesson5.answer.dataset_storage</span><span style=color:#f97583> import</span><span> (</span></span>
+<span class=giallo-l><span>    Dataset,</span></span>
+<span class=giallo-l><span>    JsonlFileStorageReader,</span></span>
+<span class=giallo-l><span>    KeywordIndexer,</span></span>
+<span class=giallo-l><span>    LabeledDataset,</span></span>
+<span class=giallo-l><span>    MemoryStorageReader,</span></span>
+<span class=giallo-l><span>    StorageKind,</span></span>
+<span class=giallo-l><span>    StorageReader,</span></span>
+<span class=giallo-l><span>    Timer,</span></span>
+<span class=giallo-l><span>    timed,</span></span>
+<span class=giallo-l><span>)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#79b8ff>SAMPLE</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"  Hello world  "</span><span>,</span><span style=color:#9ecbff> "The quick brown fox"</span><span>,</span><span style=color:#9ecbff> ""</span><span>,</span><span style=color:#9ecbff> "extra  line "</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.fixture</span><span>(</span><span style=color:#ffab70>autouse</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> _clean_timer_history</span><span>() -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>    Timer.reset_history()</span></span>
+<span class=giallo-l><span style=color:#f97583>    yield</span></span>
+<span class=giallo-l><span>    Timer.reset_history()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#b392f0>@pytest.fixture</span></span>
+<span class=giallo-l><span style=color:#f97583>def</span><span style=color:#b392f0> jsonl_path</span><span>(tmp_path: Path) -> Path:</span></span>
+<span class=giallo-l><span>    path</span><span style=color:#f97583> =</span><span> tmp_path</span><span style=color:#f97583> /</span><span style=color:#9ecbff> "prompts.jsonl"</span></span>
+<span class=giallo-l><span>    lines</span><span style=color:#f97583> =</span><span> [</span></span>
+<span class=giallo-l><span>        json.dumps({</span><span style=color:#9ecbff>"text"</span><span>:</span><span style=color:#9ecbff> "Hello world"</span><span>}),</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        ""</span><span>,</span><span style=color:#6a737d>  # blank line — must be skipped</span></span>
+<span class=giallo-l><span>        json.dumps({</span><span style=color:#9ecbff>"text"</span><span>:</span><span style=color:#9ecbff> "The quick brown fox"</span><span>}),</span></span>
+<span class=giallo-l><span style=color:#9ecbff>        "   "</span><span>,</span><span style=color:#6a737d>  # whitespace-only line — must be skipped</span></span>
+<span class=giallo-l><span>        json.dumps({</span><span style=color:#9ecbff>"text"</span><span>:</span><span style=color:#9ecbff> "Another prompt line"</span><span>}),</span></span>
+<span class=giallo-l><span>    ]</span></span>
+<span class=giallo-l><span>    path.write_text(</span><span style=color:#9ecbff>"</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>.join(lines)</span><span style=color:#f97583> +</span><span style=color:#9ecbff> "</span><span style=color:#79b8ff>\n</span><span style=color:#9ecbff>"</span><span>,</span><span style=color:#ffab70> encoding</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"utf-8"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>    return</span><span> path</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestStorageKind</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_members_are_strings</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> isinstance</span><span>(StorageKind.</span><span style=color:#79b8ff>MEMORY</span><span>,</span><span style=color:#79b8ff> str</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> StorageKind.</span><span style=color:#79b8ff>MEMORY</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "memory"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> StorageKind.</span><span style=color:#79b8ff>JSONL_FILE</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "jsonl_file"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_members_are_singletons</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> StorageKind.</span><span style=color:#79b8ff>MEMORY</span><span style=color:#f97583> is</span><span> StorageKind.</span><span style=color:#79b8ff>MEMORY</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestStorageReaderProtocol</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_readers_satisfy_protocol_runtime_check</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> isinstance</span><span>(MemoryStorageReader([</span><span style=color:#9ecbff>"x"</span><span>]), StorageReader)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> isinstance</span><span>(JsonlFileStorageReader(</span><span style=color:#9ecbff>"any.jsonl"</span><span>), StorageReader)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_non_conforming_class_fails_check</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        class</span><span style=color:#b392f0> NotAReader</span><span>:</span><span style=color:#6a737d>  # no kind, no read_all</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>        assert not</span><span style=color:#79b8ff> isinstance</span><span>(NotAReader(), StorageReader)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_issubclass_rejected_for_non_method_member</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Protocols with data members (kind: StorageKind) never support</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # issubclass — isinstance shape checks are the only runtime use.</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>TypeError</span><span>):</span></span>
+<span class=giallo-l><span style=color:#79b8ff>            issubclass</span><span>(MemoryStorageReader, StorageReader)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestMemoryStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_returns_records</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        reader</span><span style=color:#f97583> =</span><span> MemoryStorageReader([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> reader.read_all()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_defensive_copy</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        reader</span><span style=color:#f97583> =</span><span> MemoryStorageReader([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span>        returned</span><span style=color:#f97583> =</span><span> reader.read_all()</span></span>
+<span class=giallo-l><span>        returned.append(</span><span style=color:#9ecbff>"c"</span><span>)</span></span>
+<span class=giallo-l><span>        returned[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "mutated"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> reader.read_all()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_keeps_raw_whitespace</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        reader</span><span style=color:#f97583> =</span><span> MemoryStorageReader([</span><span style=color:#9ecbff>"  padded  "</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> reader.read_all()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"  padded  "</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_empty_by_default</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> MemoryStorageReader().read_all()</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_kind_is_memory</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> MemoryStorageReader().kind</span><span style=color:#f97583> is</span><span> StorageKind.</span><span style=color:#79b8ff>MEMORY</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestJsonlFileStorageReader</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_reads_non_blank_lines</span><span>(self, jsonl_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        reader</span><span style=color:#f97583> =</span><span> JsonlFileStorageReader(jsonl_path)</span></span>
+<span class=giallo-l><span>        lines</span><span style=color:#f97583> =</span><span> reader.read_all()</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(lines)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> all</span><span>(json.loads(line)[</span><span style=color:#9ecbff>"text"</span><span>]</span><span style=color:#f97583> for</span><span> line</span><span style=color:#f97583> in</span><span> lines)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_accepts_str_path</span><span>(self, jsonl_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(JsonlFileStorageReader(</span><span style=color:#79b8ff>str</span><span>(jsonl_path)).read_all())</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_missing_file_raises_oserror</span><span>(self, tmp_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>OSError</span><span>):</span></span>
+<span class=giallo-l><span>            JsonlFileStorageReader(tmp_path</span><span style=color:#f97583> /</span><span style=color:#9ecbff> "nope.jsonl"</span><span>).read_all()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_empty_file</span><span>(self, tmp_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        path</span><span style=color:#f97583> =</span><span> tmp_path</span><span style=color:#f97583> /</span><span style=color:#9ecbff> "empty.jsonl"</span></span>
+<span class=giallo-l><span>        path.write_text(</span><span style=color:#9ecbff>""</span><span>,</span><span style=color:#ffab70> encoding</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"utf-8"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> JsonlFileStorageReader(path).read_all()</span><span style=color:#f97583> ==</span><span> []</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_kind_is_jsonl_file</span><span>(self, jsonl_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> JsonlFileStorageReader(jsonl_path).kind</span><span style=color:#f97583> is</span><span> StorageKind.</span><span style=color:#79b8ff>JSONL_FILE</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestTimer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_measures_positive_elapsed_time</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"load"</span><span>)</span><span style=color:#f97583> as</span><span> timer:</span></span>
+<span class=giallo-l><span>            total</span><span style=color:#f97583> =</span><span style=color:#79b8ff> sum</span><span>(i</span><span style=color:#f97583> *</span><span> i</span><span style=color:#f97583> for</span><span> i</span><span style=color:#f97583> in</span><span style=color:#79b8ff> range</span><span>(</span><span style=color:#79b8ff>2000</span><span>))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> total</span><span style=color:#f97583> >=</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> timer.elapsed</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_elapsed_before_enter_raises</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        timer</span><span style=color:#f97583> =</span><span> Timer(</span><span style=color:#9ecbff>"never-entered"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>RuntimeError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"has not completed"</span><span>):</span></span>
+<span class=giallo-l><span>            _</span><span style=color:#f97583> =</span><span> timer.elapsed</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_returns_self_from_enter</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        timer</span><span style=color:#f97583> =</span><span> Timer(</span><span style=color:#9ecbff>"binding"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> timer.</span><span style=color:#79b8ff>__enter__</span><span>()</span><span style=color:#f97583> is</span><span> timer</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_does_not_suppress_exceptions</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        timer</span><span style=color:#f97583> =</span><span> Timer(</span><span style=color:#9ecbff>"boom"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>ValueError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"inside block"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            with</span><span> timer:</span></span>
+<span class=giallo-l><span>                message</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "inside block"</span></span>
+<span class=giallo-l><span style=color:#f97583>                raise</span><span style=color:#79b8ff> ValueError</span><span>(message)</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Cleanup still ran: the measurement was recorded.</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> timer.elapsed</span><span style=color:#f97583> >=</span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Timer.history_for(</span><span style=color:#9ecbff>"boom"</span><span>)</span><span style=color:#f97583> ==</span><span> (timer.elapsed,)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_history_recorded_per_label</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"phase"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"phase"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"other"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(Timer.history_for(</span><span style=color:#9ecbff>"phase"</span><span>))</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 2</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(Timer.history_for(</span><span style=color:#9ecbff>"other"</span><span>))</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Timer.history_for(</span><span style=color:#9ecbff>"unknown"</span><span>)</span><span style=color:#f97583> ==</span><span> ()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_reset_history</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"phase"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l><span>        Timer.reset_history()</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Timer.history_for(</span><span style=color:#9ecbff>"phase"</span><span>)</span><span style=color:#f97583> ==</span><span> ()</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_contextmanager_twin</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> timed(</span><span style=color:#9ecbff>"gen-phase"</span><span>)</span><span style=color:#f97583> as</span><span> timer:</span></span>
+<span class=giallo-l><span>            _</span><span style=color:#f97583> =</span><span style=color:#79b8ff> sum</span><span>(</span><span style=color:#79b8ff>range</span><span>(</span><span style=color:#79b8ff>100</span><span>))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> timer.elapsed</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 0.0</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # Regression guard: `timed` must start the clock itself (it has no</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # __enter__ call), otherwise elapsed would be ~perf_counter().</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> timer.elapsed</span><span style=color:#f97583> &lt;</span><span style=color:#79b8ff> 1.0</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Timer.history_for(</span><span style=color:#9ecbff>"gen-phase"</span><span>)</span><span style=color:#f97583> ==</span><span> (timer.elapsed,)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_contextmanager_does_not_suppress</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>RuntimeError</span><span>,</span><span style=color:#ffab70> match</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"oops"</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            with</span><span> timed(</span><span style=color:#9ecbff>"gen-boom"</span><span>):</span></span>
+<span class=giallo-l><span>                message</span><span style=color:#f97583> =</span><span style=color:#9ecbff> "oops"</span></span>
+<span class=giallo-l><span style=color:#f97583>                raise</span><span style=color:#79b8ff> RuntimeError</span><span>(message)</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_verbose_prints</span><span>(self, capsys: pytest.CaptureFixture[</span><span style=color:#79b8ff>str</span><span>]) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> Timer(</span><span style=color:#9ecbff>"loud"</span><span>,</span><span style=color:#ffab70> verbose</span><span style=color:#f97583>=</span><span style=color:#79b8ff>True</span><span>):</span></span>
+<span class=giallo-l><span style=color:#f97583>            pass</span></span>
+<span class=giallo-l><span>        output</span><span style=color:#f97583> =</span><span> capsys.readouterr().out</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "loud"</span><span style=color:#f97583> in</span><span> output</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "[Timer]"</span><span style=color:#f97583> in</span><span> output</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestDatasetConstruction</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_from_records_normalizes</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset.from_records([</span><span style=color:#9ecbff>"  a  "</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_from_reader_via_protocol</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset.from_reader(MemoryStorageReader([</span><span style=color:#9ecbff>"x"</span><span>,</span><span style=color:#9ecbff> "y"</span><span>]))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"x"</span><span>,</span><span style=color:#9ecbff> "y"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_from_jsonl</span><span>(self, jsonl_path: Path) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset.from_jsonl(jsonl_path)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(ds)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> ==</span><span> json.dumps({</span><span style=color:#9ecbff>"text"</span><span>:</span><span style=color:#9ecbff> "Hello world"</span><span>})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_empty_dataset_is_falsy</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset()</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(ds)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 0</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert not</span><span> ds</span><span style=color:#6a737d>  # __len__ drives truthiness</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_snapshot_is_defensive</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        source</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset(source)</span></span>
+<span class=giallo-l><span>        source.append(</span><span style=color:#9ecbff>"c"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestDatasetDunders</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_len</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(Dataset(</span><span style=color:#79b8ff>SAMPLE</span><span>))</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 4</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_getitem_int</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"first"</span><span>,</span><span style=color:#9ecbff> "second"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds[</span><span style=color:#79b8ff>0</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "first"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds[</span><span style=color:#f97583>-</span><span style=color:#79b8ff>1</span><span>]</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "second"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_getitem_out_of_range_raises_index_error</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>IndexError</span><span>):</span></span>
+<span class=giallo-l><span>            _</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"only"</span><span>])[</span><span style=color:#79b8ff>5</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_getitem_slice_returns_dataset</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>,</span><span style=color:#9ecbff> "d"</span><span>])</span></span>
+<span class=giallo-l><span>        sliced</span><span style=color:#f97583> =</span><span> ds[</span><span style=color:#79b8ff>1</span><span>:</span><span style=color:#79b8ff>3</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> type</span><span>(sliced)</span><span style=color:#f97583> is</span><span> Dataset</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> sliced.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_getitem_open_slice</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds[:</span><span style=color:#79b8ff>2</span><span>].to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds[::</span><span style=color:#79b8ff>2</span><span>].to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_iter_is_fresh_each_time</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> list</span><span>(ds)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> list</span><span>(ds)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span><span style=color:#6a737d>  # no exhausted-iterator trap</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_contains</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"alpha"</span><span>,</span><span style=color:#9ecbff> "beta"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "alpha"</span><span style=color:#f97583> in</span><span> ds</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "alpha "</span><span style=color:#f97583> not in</span><span> ds</span><span style=color:#6a737d>  # records were stripped</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "missing"</span><span style=color:#f97583> not in</span><span> ds</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_eq_same_records</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span><span style=color:#f97583> ==</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span><span style=color:#f97583> !=</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>])</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_eq_against_other_types_is_false</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#6a737d>        # __eq__ returns NotImplemented -> Python falls back to identity.</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> (Dataset([</span><span style=color:#9ecbff>"a"</span><span>])</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>])</span><span style=color:#f97583> is</span><span style=color:#79b8ff> False</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> (Dataset([</span><span style=color:#9ecbff>"a"</span><span>])</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 42</span><span>)</span><span style=color:#f97583> is</span><span style=color:#79b8ff> False</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_subclass_not_equal_to_base</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        records</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> (LabeledDataset(records)</span><span style=color:#f97583> ==</span><span> Dataset(records))</span><span style=color:#f97583> is</span><span style=color:#79b8ff> False</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> (Dataset(records)</span><span style=color:#f97583> ==</span><span> LabeledDataset(records))</span><span style=color:#f97583> is</span><span style=color:#79b8ff> False</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_hash_consistent_with_eq</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        a, b</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]), Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> hash</span><span>(a)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> hash</span><span>(b)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>({a, b})</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 1</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_lt_and_sorted</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        small, big</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>]), Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> small</span><span style=color:#f97583> &lt;</span><span> big</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> sorted</span><span>([big, small])</span><span style=color:#f97583> ==</span><span> [small, big]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_repr_is_short_and_typed</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> repr</span><span>(Dataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>]))</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "Dataset(records=3)"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "LabeledDataset"</span><span style=color:#f97583> in</span><span style=color:#79b8ff> repr</span><span>(LabeledDataset([</span><span style=color:#9ecbff>"a"</span><span>],</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"x"</span><span>))</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_str_is_human_summary</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        text</span><span style=color:#f97583> =</span><span style=color:#79b8ff> str</span><span>(Dataset([</span><span style=color:#9ecbff>"alpha"</span><span>,</span><span style=color:#9ecbff> "beta"</span><span>,</span><span style=color:#9ecbff> "gamma"</span><span>]))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "3 record(s)"</span><span style=color:#f97583> in</span><span> text</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#9ecbff> "'alpha'"</span><span style=color:#f97583> in</span><span> text</span><span style=color:#f97583> and</span><span style=color:#9ecbff> "'gamma'"</span><span style=color:#f97583> not in</span><span> text</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_slots_prevent_new_attributes</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"a"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>AttributeError</span><span>):</span></span>
+<span class=giallo-l><span>            ds.recors</span><span style=color:#f97583> =</span><span> [</span><span style=color:#9ecbff>"typo"</span><span>]</span><span style=color:#6a737d>  # type: ignore[attr-defined]  # noqa: B010</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestDatasetOperations</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_where_filters</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"apple"</span><span>,</span><span style=color:#9ecbff> "banana"</span><span>,</span><span style=color:#9ecbff> "apricot"</span><span>])</span></span>
+<span class=giallo-l><span>        result</span><span style=color:#f97583> =</span><span> ds.where(</span><span style=color:#f97583>lambda</span><span> record: record.startswith(</span><span style=color:#9ecbff>"ap"</span><span>))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> result.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"apple"</span><span>,</span><span style=color:#9ecbff> "apricot"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> type</span><span>(result)</span><span style=color:#f97583> is</span><span> Dataset</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(ds)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 3</span><span style=color:#6a737d>  # original untouched</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_transform_maps</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"A"</span><span>,</span><span style=color:#9ecbff> "B"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> ds.transform(</span><span style=color:#79b8ff>str</span><span>.lower).to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_chaining</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        ds</span><span style=color:#f97583> =</span><span> Dataset([</span><span style=color:#9ecbff>"Hello World"</span><span>,</span><span style=color:#9ecbff> "  "</span><span>,</span><span style=color:#9ecbff> "Python Rocks"</span><span>])</span></span>
+<span class=giallo-l><span>        result</span><span style=color:#f97583> =</span><span> ds.transform(</span><span style=color:#79b8ff>str</span><span>.strip).where(</span><span style=color:#f97583>lambda</span><span> r:</span><span style=color:#79b8ff> len</span><span>(r)</span><span style=color:#f97583> ></span><span style=color:#79b8ff> 2</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> result.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"Hello World"</span><span>,</span><span style=color:#9ecbff> "Python Rocks"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestLabeledDataset</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_super_initialization</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        labeled</span><span style=color:#f97583> =</span><span> LabeledDataset([</span><span style=color:#9ecbff>" a "</span><span>,</span><span style=color:#9ecbff> "b"</span><span>],</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"train"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> labeled.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> labeled.label</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "train"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_default_label</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> LabeledDataset([</span><span style=color:#9ecbff>"a"</span><span>]).label</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "unlabeled"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_slice_keeps_type_and_label</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        labeled</span><span style=color:#f97583> =</span><span> LabeledDataset([</span><span style=color:#9ecbff>"a"</span><span>,</span><span style=color:#9ecbff> "b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>],</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"val"</span><span>)</span></span>
+<span class=giallo-l><span>        sliced</span><span style=color:#f97583> =</span><span> labeled[</span><span style=color:#79b8ff>1</span><span>:]</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> type</span><span>(sliced)</span><span style=color:#f97583> is</span><span> LabeledDataset</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> sliced.label</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "val"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> sliced.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"b"</span><span>,</span><span style=color:#9ecbff> "c"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_where_transform_keep_label</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        labeled</span><span style=color:#f97583> =</span><span> LabeledDataset([</span><span style=color:#9ecbff>"Aa"</span><span>,</span><span style=color:#9ecbff> "Bb"</span><span>],</span><span style=color:#ffab70> label</span><span style=color:#f97583>=</span><span style=color:#9ecbff>"val"</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> labeled.transform(</span><span style=color:#79b8ff>str</span><span>.lower).label</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "val"</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> labeled.where(</span><span style=color:#f97583>lambda</span><span> r: r.startswith(</span><span style=color:#9ecbff>"A"</span><span>)).label</span><span style=color:#f97583> ==</span><span style=color:#9ecbff> "val"</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_from_reader_returns_subclass</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        labeled</span><span style=color:#f97583> =</span><span> LabeledDataset.from_reader(MemoryStorageReader([</span><span style=color:#9ecbff>"a"</span><span>]))</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> type</span><span>(labeled)</span><span style=color:#f97583> is</span><span> LabeledDataset</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> labeled.to_list()</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#9ecbff>"a"</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_subclass_has_slots</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        labeled</span><span style=color:#f97583> =</span><span> LabeledDataset([</span><span style=color:#9ecbff>"a"</span><span>])</span></span>
+<span class=giallo-l><span style=color:#f97583>        with</span><span> pytest.raises(</span><span style=color:#79b8ff>AttributeError</span><span>):</span></span>
+<span class=giallo-l><span>            labeled.extra</span><span style=color:#f97583> =</span><span style=color:#79b8ff> 1</span><span style=color:#6a737d>  # type: ignore[attr-defined]  # noqa: B010</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>class</span><span style=color:#b392f0> TestKeywordIndexer</span><span>:</span></span>
+<span class=giallo-l><span style=color:#b392f0>    @pytest.fixture</span></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> indexer</span><span>(self) -> KeywordIndexer:</span></span>
+<span class=giallo-l><span style=color:#f97583>        return</span><span> KeywordIndexer({</span><span style=color:#9ecbff>"hello"</span><span>:</span><span style=color:#79b8ff> 0</span><span>,</span><span style=color:#9ecbff> "world"</span><span>:</span><span style=color:#79b8ff> 1</span><span>,</span><span style=color:#9ecbff> "the"</span><span>:</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#9ecbff> "fox"</span><span>:</span><span style=color:#79b8ff> 3</span><span>})</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_call_maps_words</span><span>(self, indexer: KeywordIndexer) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> indexer(</span><span style=color:#9ecbff>"hello the fox"</span><span>)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 2</span><span>,</span><span style=color:#79b8ff> 3</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_call_is_lowercase_insensitive</span><span>(self, indexer: KeywordIndexer) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> indexer(</span><span style=color:#9ecbff>"HELLO World"</span><span>)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 1</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_unknown_word_falls_back</span><span>(self, indexer: KeywordIndexer) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> indexer(</span><span style=color:#9ecbff>"hello unknown"</span><span>)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#f97583> -</span><span style=color:#79b8ff>1</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_custom_unk_id</span><span>(self) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span>        indexer</span><span style=color:#f97583> =</span><span> KeywordIndexer({</span><span style=color:#9ecbff>"a"</span><span>:</span><span style=color:#79b8ff> 0</span><span>},</span><span style=color:#ffab70> unk_id</span><span style=color:#f97583>=</span><span style=color:#79b8ff>99</span><span>)</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span> indexer(</span><span style=color:#9ecbff>"a b"</span><span>)</span><span style=color:#f97583> ==</span><span> [</span><span style=color:#79b8ff>0</span><span>,</span><span style=color:#79b8ff> 99</span><span>]</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_len_is_vocab_size</span><span>(self, indexer: KeywordIndexer) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> len</span><span>(indexer)</span><span style=color:#f97583> ==</span><span style=color:#79b8ff> 4</span></span>
+<span class=giallo-l></span>
+<span class=giallo-l><span style=color:#f97583>    def</span><span style=color:#b392f0> test_instance_is_callable</span><span>(self, indexer: KeywordIndexer) -></span><span style=color:#79b8ff> None</span><span>:</span></span>
+<span class=giallo-l><span style=color:#f97583>        assert</span><span style=color:#79b8ff> callable</span><span>(indexer)</span></span></code></pre></details></article><div class="mt-10 pt-6 border-t surface-border flex items-center justify-between text-xs text-muted" id=auto-complete-sentinel><span id=sentinel-status-msg>Reached end of section — progress recorded automatically.</span></div><nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3"><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1" href=https://nemokaul.github.io/py/lesson-05/handout><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">← Previous</span> <span class="text-sm font-semibold truncate" id=prev-link-title>Previous Section</span> </a><a class="p-4 rounded-xl border surface-border surface-secondary hover:border-blue-500/60 transition-colors flex flex-col gap-1 sm:text-right" href=https://nemokaul.github.io/py/lesson-06/outline><span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Next →</span> <span class="text-sm font-semibold truncate" id=next-link-title>Next Section</span></a></nav></div></main><aside class="hidden xl:block w-60 shrink-0" id=desktop-toc><div class="sticky top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-4 text-xs"><div class="font-bold uppercase tracking-wider text-muted mb-3">On this page</div><nav class=space-y-1.5 id=desktop-toc-list></nav></div></aside></div><div aria-label="Search course" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6 pt-12 sm:pt-20" aria-modal=true id=search-modal role=dialog><div class="w-full max-w-2xl rounded-xl border surface-border surface-bg shadow-2xl overflow-hidden flex flex-col max-h-[82dvh]"><div class="flex items-center gap-2 px-4 py-3 border-b surface-border"><svg class="w-4 h-4 text-muted shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><input class="w-full bg-transparent text-sm outline-none" placeholder="Search lessons, topics, or concepts..." autocomplete=off id=search-input type=search><button class="px-2 py-1 text-xs rounded border surface-border text-muted cursor-pointer" data-close-modal type=button>Esc</button></div><div class="overflow-y-auto divide-y surface-border p-2 text-sm" id=search-results></div></div></div><div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" aria-labelledby=backup-modal-title aria-modal=true id=backup-modal role=dialog><div class="w-full max-w-md rounded-xl border surface-border surface-bg shadow-2xl p-5 sm:p-6"><div class="flex items-center justify-between pb-3 border-b surface-border mb-4"><h3 class="font-bold text-sm" id=backup-modal-title>Course Progress Backup & Reset</h3><button class="text-muted text-xl leading-none px-2 py-1 cursor-pointer" data-close-modal type=button>×</button></div><p class="text-xs text-muted mb-4 leading-relaxed">Progress is saved automatically as you read each page to completion. Export a JSON backup to sync across devices, or reset if you want a fresh start.<div class=space-y-2.5><button class="w-full px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors" id=btn-export-progress type=button>Export Progress (JSON)</button><label class="w-full flex items-center justify-center px-4 py-2.5 rounded-lg border surface-border surface-secondary hover:opacity-90 text-xs font-semibold cursor-pointer transition-colors"><span>Import Progress Backup</span> <input accept=.json class=hidden id=import-progress-input type=file></label><button class="w-full px-4 py-2 rounded-lg border border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs font-semibold cursor-pointer transition-colors" id=btn-reset-progress type=button>Reset All Progress</button></div></div></div><div class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-auto z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300" id=completion-toast><div class="px-4 py-2.5 rounded-lg border border-emerald-500/40 bg-emerald-600 text-white text-xs font-semibold shadow-lg flex items-center justify-center gap-2"><span>✓</span><span id=completion-toast-text>Page completed</span></div></div>
